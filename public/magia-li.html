@@ -1547,7 +1547,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ML;
     if (n('travel_days') > 0) { v.travelDays = Math.round(n('travel_days')); got.push(v.travelDays + ' ימי עבודה'); }
     if (n('travel_cost') > 0) { v.travelCost = n('travel_cost'); got.push('נסיעה של ' + ML.fmt(n('travel_cost')) + ' ₪ ליום'); }
     if (d.birthday_in_month === true) v.bday = true;
-    if (typeof d.employer === 'string' && d.employer) v.employer = d.employer.slice(0, 40);
+    if (typeof d.employer === 'string' && d.employer.trim()) { const e = d.employer.trim().slice(0, 40); if (e !== (v.employer || '').trim()) got.push('המעסיק: ' + e); v.employer = e; }
     if (n('income_tax') > 0) scan = { income_tax: n('income_tax') };
     fill(v); $('scanNote').hidden = true;
     return { got, marked, cleared };
@@ -1576,6 +1576,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ML;
     const usedAI = !!d; if (!d) d = text ? parseLocal(text, miss) : {};
     if (file && !usedAI) bubble('bot', 'את התמונה לא הצלחתי לקרוא כאן, אז אני נשען רק על מה שנכתב.');
     const r = absorb(d, !!file && usedAI);
+    if (miss && miss.some(x => x.id === 'employer') && !$('employer').value.trim() && text && text.length <= 40 && !q && !/\d/.test(text) && !(r.got.length + r.marked.length + r.cleared.length)) { $('employer').value = text; r.got.push('המעסיק: ' + text); }
     if (r.got.length + r.marked.length + r.cleared.length || !q) memo(r); else { if (cur === 'talk') islandFor('talk'); renderReply(); }
   }
   async function understand() {
@@ -1623,7 +1624,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ML;
     { id: 'night', youth: true, short: () => 'האם עבדת אחרי ' + nightHour(), ask: () => 'קרה שעבדת אחרי ' + nightHour() + '?', opts: () => NOYES, fact: 'night' },
     { id: 'brk', youth: true, short: () => 'האם קיבלת הפסקה במשמרות של 6 שעות ומעלה', ask: () => 'במשמרות של 6 שעות ומעלה, קיבלת הפסקה של 45 דקות?', opts: () => [['ok', 'כן'], ['bad', 'לא'], ['ok', 'לא היו משמרות כאלה']], fact: 'brk' },
     { id: 'rest', youth: true, short: () => 'האם עבדת ביום המנוחה השבועי, למשל בשבת', ask: () => 'קרה שעבדת ביום המנוחה השבועי שלך, למשל בשבת?', opts: () => NOYES, fact: 'rest' },
-    { id: 'notice', youth: true, short: () => 'האם קיבלת בתחילת העבודה הודעה בכתב על התנאים', ask: () => 'קיבלת בתחילת העבודה הודעה בכתב על התנאים: שכר, שעות ותפקיד?', opts: () => YESNO, fact: 'notice' }
+    { id: 'notice', youth: true, short: () => 'האם קיבלת בתחילת העבודה הודעה בכתב על התנאים', ask: () => 'קיבלת בתחילת העבודה הודעה בכתב על התנאים: שכר, שעות ותפקיד?', opts: () => YESNO, fact: 'notice' },
+    { id: 'employer', short: () => 'מה שם המעסיק או מקום העבודה', ask: () => 'מה שם המעסיק או מקום העבודה? זה ייכנס להודעה.', text: 'שם המעסיק', skip: true, need: () => !$('employer').value.trim(), apply: v => { $('employer').value = String(v).slice(0, 40); } }
   ];
   const qDone = id => tlog.some(x => x.id === id);
   const qNeeded = q => !qDone(q.id) && !(q.youth && band() === '18') && (q.need ? q.need() : !known['f_' + q.fact]);
@@ -1640,7 +1642,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ML;
   const YOUTH_FACTS = ['ni', 'hours', 'night', 'brk', 'rest', 'notice'];
   function must() {
     const fl = FACTS.filter(k => $('f_' + k).checked), wage = !!(known.hours || known.paid), nothing = !wage && !fl.length;
-    const need = { age: !known.age && (wage || nothing || fl.some(k => YOUTH_FACTS.includes(k))), hours: !known.hours && (wage || nothing), paid: !known.paid && (wage || nothing) };
+    const need = { age: !known.age && (wage || nothing || fl.some(k => YOUTH_FACTS.includes(k))), hours: !known.hours && (wage || nothing), paid: !known.paid && (wage || nothing), employer: !nothing && !$('employer').value.trim() };
     return QS.filter(q => need[q.id] && !qDone(q.id));
   }
   function talkLabel() {
@@ -1718,6 +1720,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ML;
       inp.type = 'number'; inp.inputMode = 'decimal'; inp.min = '0'; inp.step = 'any'; inp.placeholder = q.num; inp.id = 'talkNum'; inp.setAttribute('aria-label', text); ok.type = 'submit';
       rowEl.appendChild(inp); rowEl.appendChild(ok);
       rowEl.addEventListener('submit', e => { e.preventDefault(); const v = parseFloat(inp.value); if (!(v >= q.min)) { shake(inp); inp.focus(); return; } done(v, (Number.isInteger(v) ? String(v) : ML.fmt(v)) + ' ' + q.num); });
+      answersBox.appendChild(rowEl);
+      if (!quiet) setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 380);
+    } else if (q.text) {
+      const rowEl = el('form', 'numrow'), inp = el('input'), ok = el('button', 'btn primary', 'אישור');
+      inp.type = 'text'; inp.maxLength = 40; inp.autocomplete = 'off'; inp.placeholder = q.text; inp.id = 'talkText'; inp.dir = 'rtl'; inp.style.direction = 'rtl'; inp.style.textAlign = 'start'; inp.style.fontFamily = 'inherit'; inp.style.fontSize = '19px'; inp.style.paddingInline = '16px'; inp.setAttribute('aria-label', text); ok.type = 'submit';
+      rowEl.appendChild(inp); rowEl.appendChild(ok);
+      rowEl.addEventListener('submit', e => { e.preventDefault(); const v = inp.value.trim(); if (!v) { shake(inp); inp.focus(); return; } done(v, v); });
       answersBox.appendChild(rowEl);
       if (!quiet) setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 380);
     } else q.opts().forEach(([v, label]) => { const b = el('button', 'opt', label); b.type = 'button'; b.addEventListener('click', () => done(v, label)); answersBox.appendChild(b); });
