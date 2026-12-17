@@ -636,7 +636,6 @@ input,textarea{caret-color:var(--gold)}
 .answers .reply-alt{flex:1 1 100%}
 .answers .reply-alt .rest{flex:0 0 auto}
 .film{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--hair);background:#000;margin-top:14px}
-.film-note{font-size:15px;color:var(--quiet);margin-top:12px}
 </style>
 <div class="veil" id="veil" hidden aria-hidden="true"><div class="veil-in"><div class="big" id="veilDial"></div><p id="veilText">עובר על 12 הזכויות</p><small>כל סימן בלוח הוא זכות אחת</small></div></div>
 
@@ -1135,8 +1134,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ML;
   $('goFilm').addEventListener('click', () => {
     sheetFrom = $('goFilm'); const b = $('sheetBody'); b.textContent = '';
     const h = el('h3', null, 'מגיע לי ב-13 שניות'); h.id = 'sheetTitle'; b.appendChild(h);
-    const v = document.createElement('video'); v.src = 'opener.mp4'; v.poster = 'opener.jpg'; v.controls = true; v.playsInline = true; v.muted = true; v.preload = 'metadata'; v.className = 'film'; v.setAttribute('aria-label', 'סרטון פתיחה קצר, בלי קול'); b.appendChild(v);
-    b.appendChild(el('p', 'film-note', 'סרטון בלי קול. נבנה בקוד ב-HyperFrames, מאותו לוח ומאותם צבעים של האתר. המספרים בו הם דוגמה מומצאת.'));
+    const v = document.createElement('video'); v.src = 'opener.mp4'; v.poster = 'opener.jpg'; v.controls = true; v.playsInline = true; v.muted = true; v.preload = 'metadata'; v.className = 'film'; v.setAttribute('aria-label', 'סרטון פתיחה קצר'); b.appendChild(v);
     showSheet($('sheet')); const p = v.play(); if (p && p.catch) p.catch(() => {});
   });
 
