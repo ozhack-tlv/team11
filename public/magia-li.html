@@ -1134,8 +1134,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ML;
   $('goFilm').addEventListener('click', () => {
     sheetFrom = $('goFilm'); const b = $('sheetBody'); b.textContent = '';
     const h = el('h3', null, 'מגיע לי ב-13 שניות'); h.id = 'sheetTitle'; b.appendChild(h);
-    const v = document.createElement('video'); v.src = 'opener.mp4'; v.poster = 'opener.jpg'; v.controls = true; v.playsInline = true; v.muted = true; v.preload = 'metadata'; v.className = 'film'; v.setAttribute('aria-label', 'סרטון פתיחה קצר'); b.appendChild(v);
-    showSheet($('sheet')); const p = v.play(); if (p && p.catch) p.catch(() => {});
+    const v = document.createElement('video'); v.src = 'opener.mp4'; v.poster = 'opener.jpg'; v.controls = true; v.playsInline = true; v.muted = false; v.preload = 'metadata'; v.className = 'film'; v.setAttribute('aria-label', 'סרטון פתיחה קצר'); b.appendChild(v);
+    showSheet($('sheet')); const p = v.play(); if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => {}); });
   });
 
   /* ---------- קריאות לשרת ה-AI ---------- */
