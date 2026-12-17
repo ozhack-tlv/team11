@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מגיע לי</title>
+<meta name="claude:search" content="בודק שכר וזכויות לנוער עובד בישראל, בנוי כמו אפליקציה: מסך אחד לכל שלב. מצלמים תלוש שכר או מקלידים גיל, שעות וסכום, מסמנים מה קרה, והדף בודק 12 זכויות לפי טבלת חוקים מאומתת, מראה כמה כסף חסר ומנסח מכתב למעסיק. עיצוב ירוק וזהב עם איילנד מונפש בראש הדף ואנימציות מעבר. מחשבון שכר מינימום לנוער, זכותון נוער עובד.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Bellefair&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* עולם אחד, כהה: אזמרגד עמוק, זהב ולכה, מתוך Chronograph של Personal OS. הרעיון: לוח שעון של 12 סימנים, סימן לכל זכות. האיילנד מדווח, הלוח נדלק. */
+:root{--bg:#060B09;--lacquer:#0D1613;--lacquer-hi:#14211B;--lacquer-lo:#09100D;--print:#F4F1E6;--quiet:#A3AEA6;--gold-ink:#DDC389;--ceramic:#0F3A2C;--ceramic-hi:#2F6450;--ceramic-lo:#07261B;--on-ceramic:#FAFAF8;--on-dark-quiet:#C9D0D6;--gold-hi:#F6EAC4;--gold:#D2B472;--gold-lo:#A07F3E;--gold-dk:#6F5627;--gilt:#D2B472;--line:#2A3731;--line-soft:#1D2924;--track:#3A4A42;--urgent:#FF7A66;--urgent-bg:rgba(255,107,87,.14);--urgent-text:#FFA090;--ok-bg:rgba(123,217,160,.10);--check-bg:rgba(210,180,114,.15);--island:#000;--on-island:#F4F2EA;--glass:rgba(6,11,9,.8);--hair:rgba(210,180,114,.24);--card-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 60px -40px rgba(0,0,0,.95);--seal:conic-gradient(from 205deg,#F6EAC4,#A07F3E 8%,#FEFEFC 14%,#6F5627 25%,#F6EAC4 33%,#D2B472 45%,#FEFEFC 56%,#A07F3E 68%,#F6EAC4 77%,#6F5627 89%,#F6EAC4);--foil:linear-gradient(100deg,#A07F3E 0%,#E9D7A6 18%,#D2B472 36%,#FEFEFC 50%,#D2B472 64%,#E9D7A6 82%,#A07F3E 100%);--gloss:radial-gradient(90% 140% at 22% -30%,rgba(255,255,255,.16),rgba(255,255,255,0) 62%),linear-gradient(180deg,#124634,var(--ceramic-lo));--font-display:"Bellefair","Frank Ruhl Libre",Georgia,serif;--font-body:"Assistant","Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--font-num:"Inter Tight","Assistant",system-ui,sans-serif;--spring-soft:cubic-bezier(.22,1,.36,1);--spring-pop:cubic-bezier(.34,1.56,.64,1);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--print);font-family:var(--font-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+main{max-width:520px;margin:0 auto;padding:74px 18px 132px}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;margin:0;text-wrap:balance;line-height:1.08}
+p{margin:0}
+a{color:var(--gold-ink);text-underline-offset:3px}
+.n{font-family:var(--font-num);font-variant-numeric:tabular-nums;unicode-bidi:isolate;direction:ltr;display:inline-block}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold-lo);outline-offset:2px}
+button,label.tap,.seg label,.tile,.choice{transition:transform 160ms cubic-bezier(.23,1,.32,1);-webkit-tap-highlight-color:transparent}
+button:active:not(:disabled),label.tap:active,.seg label:active,.tile:active,.choice:active{transform:scale(.97)}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* נתונים מהשטח: דיווחים אנונימיים מרצון, מוצגים רק בקבוצות של 3 אנשים ומעלה. */
+.share{display:flex;flex-direction:column;gap:12px;border-color:var(--gold)!important}
+.share>h3{margin-bottom:0}
+.share>p{font-size:15.5px}
+.share .row-toggle{font-size:15.5px;line-height:1.4}
+.share .preview{padding:12px 14px;border-radius:16px;background:var(--check-bg);border:1px solid var(--hair);font-size:14.5px;line-height:1.5}
+.share .preview b{display:block;font-size:13px;color:var(--gold-ink);margin-bottom:2px}
+.share .ok{display:flex;flex-direction:column;gap:10px}
+.share .ok p{font-size:16px}
+.share-status{font-size:14.5px;color:var(--quiet);min-height:1px}
+.share-status.warn{color:var(--urgent-text)}
+.btn.wide{width:100%}
+.demo-banner{border:1.5px dashed var(--gold);border-radius:16px;padding:12px 14px;color:var(--gold-hi);background:var(--check-bg);font-weight:700;font-size:15px;line-height:1.4}
+.st-card{display:flex;flex-direction:column;gap:4px}
+.st-card .st-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.st-card .st-h h3{font-size:25px;margin:0}
+.st-card .st-h span{font-size:13.5px;color:var(--quiet)}
+.st-row{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:5px 10px;padding:8px 0}
+.st-row+.st-row{border-top:1px solid var(--line-soft)}
+.st-row .lab{font-size:15.5px;font-weight:600}
+.st-row .pct{font-family:var(--font-num);font-weight:600;font-size:18px;color:var(--gold-hi);direction:ltr;unicode-bidi:isolate}
+.st-row .trk{grid-column:1/3;height:8px;border-radius:4px;background:rgba(250,250,248,.08);overflow:hidden}
+.st-row .trk i{display:block;height:100%;border-radius:4px;background:linear-gradient(270deg,#B28E46,#F6EAC4)}
+.st-row small{grid-column:1/3;font-size:12.5px;color:var(--quiet)}
+.headline{display:flex;flex-direction:column;gap:8px}
+.headline .big{font-family:var(--font-display);font-size:30px;line-height:1.18;color:var(--gold-hi)}
+.headline .big .n{font-family:var(--font-num);font-weight:600}
+.headline small{font-size:13.5px;color:var(--quiet)}
+.st-empty{display:flex;flex-direction:column;gap:12px}
+.st-empty p{font-size:16px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.3 15.2V9h2.4a1.9 1.9 0 0 1 1.9 1.9v1.6M14.7 8.8V15h-2.4"/></symbol>
+  <symbol id="i-slip" viewBox="0 0 24 24"><path d="M7 3.5h10v17l-2.5-1.6-2.5 1.6-2.5-1.6L7 20.5z"/><path d="M9.5 8h5M9.5 11.5h5M9.5 15h3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M6 9.5h10v4a5 5 0 0 1-10 0z"/><path d="M16 10.5h1.5a2 2 0 0 1 0 4H16M8.5 5.5V7M11 4.5V7M13.5 5.5V7"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="12" rx="2.5"/><path d="M5 11h14M8.5 16.5v2M15.5 16.5v2M8.5 13.8h.01M15.5 13.8h.01"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4.5" y="5.5" width="15" height="14" rx="2.5"/><path d="M4.5 10h15M8.5 3.5v4M15.5 3.5v4"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v5.5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4"/></symbol>
+  <symbol id="i-glass" viewBox="0 0 24 24"><path d="M7.5 4h9M7.5 20h9M8.5 4c0 4 7 4.5 7 8s-7 4-7 8M15.5 4c0 4-7 4.5-7 8s7 4 7 8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5M8.5 20.5h7"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.5 8.5h3L9 6h6l1.5 2.5h3v10h-15z"/><circle cx="12" cy="13.2" r="3.2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 4l1.7 4.8L17.5 10.5l-4.8 1.7L11 17l-1.7-4.8L4.5 10.5l4.8-1.7zM18 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7.5 20h9M5.5 7.5h13M5.5 7.5L3 13.5a2.6 2.6 0 0 0 5 0zM18.5 7.5L16 13.5a2.6 2.6 0 0 0 5 0z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M14.5 6.5l3 3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+  <symbol id="i-side" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+</svg>
+
+<style>
+.island{position:fixed;top:10px;left:0;right:0;margin-inline:auto;z-index:50;background:var(--island);color:var(--on-island);height:38px;width:150px;max-width:calc(100vw - 24px);border-radius:24px;border:0;padding:0 14px;display:grid;place-items:center;overflow:hidden;box-shadow:0 12px 30px -12px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.07);transition:width 460ms var(--spring-soft),height 460ms var(--spring-soft),border-radius 460ms var(--spring-soft);font-family:var(--font-body);cursor:default}
+.island[data-state="step"]{width:212px}
+.island[data-state="busy"]{width:296px}
+.island[data-state="result"]{width:326px;height:84px;border-radius:32px}
+.island[data-state="done"]{width:226px;cursor:pointer}
+.isl{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:14.5px;font-weight:600;transition:opacity 140ms ease,transform 240ms var(--spring-soft)}
+.isl.swap{opacity:0;transform:scale(.94)}
+.isl .dot{width:8px;height:8px;border-radius:50%;background:var(--gilt);box-shadow:0 0 0 3px rgba(210,180,114,.18)}
+.isl .dot.red{background:#FF6B57;box-shadow:0 0 0 3px rgba(255,107,87,.2)}
+.isl .dot.green{background:#7BD9A0;box-shadow:0 0 0 3px rgba(123,217,160,.2)}
+.isl .ring{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.22);border-top-color:#D2B472;animation:spin 700ms linear infinite}
+.isl b.n{color:#D2B472;font-weight:600}
+.isl .wm{font-family:var(--font-display);font-size:17px;font-weight:400}
+.isl .bars{display:flex;gap:4px}
+.isl .bars i{width:18px;height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
+.isl .bars i.on{background:#D2B472}
+.isl-col{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+.isl-col small{font-size:12px;font-weight:400;color:#B9BDB4}
+.isl-col b{font-family:var(--font-num);font-size:27px;font-weight:600;font-variant-numeric:tabular-nums;color:#F6EAC4}
+.isl-col b.calm{font-family:var(--font-display);font-weight:400;color:#BFEACD}
+</style>
+<button type="button" class="island" id="island" data-state="idle" aria-live="polite" aria-label="מצב הבדיקה">
+  <span class="isl" id="isl"><i class="dot"></i><span class="wm">מגיע לי</span></span>
+</button>
+
+<main>
+
+<style>
+.screen{display:flex;flex-direction:column;gap:20px}
+.screen>h2{font-size:40px}
+.sub{font-size:16px;color:var(--quiet)}
+.screen>h2+.sub{margin-top:-10px}
+.hint{font-size:14px;color:var(--quiet)}
+.hint.warn{color:var(--urgent-text)}
+.badge{align-self:flex-start;font-size:13px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--check-bg);color:var(--gold-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 20px;border-radius:17px;border:1px solid var(--line);background:var(--lacquer-hi);font-weight:700;font-size:17px;cursor:pointer;text-decoration:none;color:var(--print)}
+.btn.primary{border:0;color:var(--on-ceramic);background:var(--gloss);box-shadow:inset 0 0 0 1px rgba(210,180,114,.35),0 10px 18px -12px rgba(7,38,27,.8)}
+.btn.gold{border:0;color:#2A2110;background:linear-gradient(172deg,#F6EAC4,#D2B472 62%,#F6EAC4);box-shadow:inset 0 0 0 1px rgba(111,86,39,.35)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:44px;font-size:15px;padding:0 14px;border-radius:14px}
+.linkish{background:none;border:0;padding:0;color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:inherit}
+.hero{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.seal{width:88px;height:88px;border-radius:50%;background:var(--seal);padding:5px;box-shadow:0 14px 24px -14px rgba(17,19,23,.45)}
+.seal>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--gloss);color:var(--gold-hi)}
+.seal svg{width:38px;height:38px;stroke-width:1.3}
+.hero h1{font-size:78px;line-height:.92;overflow:hidden;padding-bottom:.08em}
+.hero h1 span{display:inline-block}
+.lead{font-size:19px;max-width:30ch}
+.choices{display:flex;flex-direction:column;gap:12px}
+.choice{display:grid;grid-template-columns:54px 1fr 20px;column-gap:14px;align-items:center;text-align:start;padding:15px 16px;border-radius:22px;border:1px solid var(--line-soft);background:var(--lacquer);box-shadow:var(--card-shadow);cursor:pointer;min-height:86px;width:100%}
+.choice .ci{grid-row:1/3;width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:var(--lacquer-lo);color:var(--gold-ink)}
+.choice .ci svg{width:26px;height:26px}
+.choice b{grid-column:2;font-size:19.5px;font-weight:700;align-self:end;line-height:1.2}
+.choice span.d{grid-column:2;font-size:14.5px;color:var(--quiet);align-self:start;line-height:1.35}
+.choice .go{grid-column:3;grid-row:1/3;width:20px;height:20px;color:var(--quiet);transform:scaleX(-1)}
+.choice.primary{background:var(--gloss);color:var(--on-ceramic);border:0;box-shadow:inset 0 0 0 1px rgba(210,180,114,.4),0 18px 30px -22px rgba(7,38,27,.9)}
+.choice.primary .ci{background:rgba(250,250,248,.12);color:var(--gold-hi)}
+.choice.primary span.d,.choice.primary .go{color:var(--on-dark-quiet)}
+.legal{font-size:13.5px;color:var(--quiet)}
+.hero-row{display:flex;align-items:center;gap:16px}
+.hero-row .seal{width:74px;height:74px;flex:none}
+.hero-row .seal svg{width:32px;height:32px}
+.hero-row h1{font-size:66px}
+.composer{background:var(--lacquer);border:1.5px solid var(--line-soft);border-radius:26px;box-shadow:var(--card-shadow);padding:16px 14px 14px;display:flex;flex-direction:column;gap:10px;transition:border-color 200ms ease,box-shadow 200ms ease}
+.composer:focus-within{border-color:var(--gold-lo);box-shadow:0 0 0 4px rgba(160,127,62,.16),var(--card-shadow)}
+.composer .legend{font-family:var(--font-display);font-weight:400;font-size:27px;padding:0 6px}
+.composer textarea{width:100%;min-height:128px;border:0;background:transparent;resize:none;font-size:17.5px;line-height:1.5;padding:2px 6px;outline:none}
+.composer textarea::placeholder{color:var(--quiet);opacity:.8}
+.composer-bar{display:flex;gap:10px;align-items:stretch}
+.composer-bar .btn.primary{flex:1}
+.composer-bar .btn.cam{flex:0 0 auto;white-space:nowrap;padding:0 16px;background:var(--lacquer-lo);border-color:var(--line-soft)}
+.attach{display:flex;align-items:center;gap:10px;padding:8px;border-radius:16px;background:var(--lacquer-lo);border:1px solid var(--line-soft)}
+.attach img{width:48px;height:48px;border-radius:10px;object-fit:cover;flex:none}
+.attach span{flex:1;min-width:0;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alt{display:flex;gap:22px;flex-wrap:wrap;font-size:16px}
+.understood{padding:13px 15px;border-radius:17px;background:var(--check-bg);font-size:15.5px;line-height:1.5}
+.understood b{font-weight:700}
+.case{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line-soft)}
+.case:first-child{border-top:0}
+.case .meta{flex:1;min-width:0}
+.case .meta b{display:block;font-size:16.5px}
+.case .meta span{font-size:14px;color:var(--quiet)}
+.panel{background:var(--lacquer);border:1px solid var(--line-soft);border-radius:22px;box-shadow:var(--card-shadow);padding:16px 16px}
+.panel>h3{font-size:25px;margin-bottom:6px}
+</style>
+<section class="screen" data-screen="home">
+  <header class="hero">
+    <div class="hero-row"><div class="crest" id="heroDial" aria-hidden="true"></div><h1 id="heroTitle"><span class="foil">מגיע</span> <span class="foil">לי</span></h1></div>
+    <p class="lead" data-in>כמו עורך דין אישי לשכר שלך. מסבירים לו את המקרה או שואלים שאלה. הוא שואל רק מה שחייב, ומכין הודעה למעסיק עם החוקים שהופרו.</p>
+  </header>
+  <div class="composer" id="composer" data-in>
+    <label class="legend" for="prompt">מה קרה בעבודה?</label>
+    <textarea id="prompt" rows="5" placeholder="מסבירים את המקרה במילים שלך, או שואלים שאלה. למשל: אני בן 16, עבדתי בנובמבר 42 שעות וקיבלתי 1,000 שקל, בלי תלוש."></textarea>
+    <div class="attach" id="attach" hidden></div>
+    <div class="composer-bar">
+      <button type="button" class="btn mic tap" id="micBtn" aria-label="להקליט" aria-pressed="false" hidden><svg class="ic"><use href="#i-mic"/></svg></button>
+      <label class="btn cam tap" for="slipFile"><svg class="ic"><use href="#i-camera"/></svg>לצלם תלוש</label>
+      <button type="button" class="btn primary" id="sendBtn">לשלוח</button>
+    </div>
+  </div>
+  <input type="file" id="slipFile" accept="image/*" hidden>
+  <p class="hint" id="scanHint" data-in>אפשר לכתוב או לצלם תלוש. לפני שמצלמים תלוש כדאי לכסות מספר זהות ומספר חשבון בנק.</p>
+  <div class="alt" data-in><button type="button" class="linkish" id="goExample">לראות דוגמה</button><button type="button" class="linkish" id="goManual">טופס</button><button type="button" class="linkish" id="goFilm">סרטון</button><button type="button" class="linkish" id="goStats">נתונים מהשטח</button></div>
+  <div class="panel" id="homeCases" hidden data-in><h3>התיקים שלי</h3><div id="cases"></div><p class="hint">נשמרים רק בדפדפן הזה, במכשיר הזה.</p></div>
+  <p class="legal" data-in>מידע כללי לפי טבלת חוקים שנבדקה ב-17.12.2026. הכלי אינו עורך דין ואינו ייעוץ משפטי. <button type="button" class="linkish" id="goAbout">המקורות והמגבלות</button></p>
+</section>
+
+
+<style>
+.talk-head{display:flex;align-items:center;gap:14px}
+.talk-head .mini{width:62px;height:62px;flex:none}
+.talk-head h2{font-size:34px}
+.thread{display:flex;flex-direction:column;gap:10px}
+.thread .msg{max-width:90%;font-size:17px}
+.thread .msg.bot{font-size:18px}
+.answers{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;scroll-margin-bottom:140px}
+.answers .opt{flex:1 1 auto;min-height:56px;padding:0 20px;border-radius:18px;border:1px solid var(--hair);background:rgba(250,250,248,.05);font-size:17.5px;font-weight:700;cursor:pointer;color:var(--print)}
+.answers .opt.skip{flex:0 0 auto;font-weight:600;color:var(--quiet);border-color:var(--line)}
+.answers .numrow{display:flex;gap:10px;flex:1 1 100%}
+.answers .numrow input{flex:1;min-width:0;min-height:56px;border-radius:18px;border:1px solid var(--hair);background:var(--lacquer-hi);font-family:var(--font-num);font-size:24px;font-weight:500;text-align:center;direction:ltr}
+.answers .numrow .btn{flex:0 0 auto}
+.answers .rest{flex:1 1 100%;text-align:start}
+</style>
+<section class="screen" data-screen="talk" hidden>
+  <div class="talk-head"><div class="mini" id="talkDial" aria-hidden="true"></div><h2>היועץ</h2></div>
+  <div class="thread" id="thread" aria-live="polite"></div>
+  <div class="answers" id="answers"></div>
+</section>
+<style>
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field>label,.legend{font-size:15.5px;font-weight:700}
+.field input[type=number],.field input[type=text],.field select,.field textarea{width:100%;min-height:54px;padding:10px 16px;border-radius:16px;border:1px solid var(--line);background:var(--lacquer-hi);font-size:18px}
+.field input[type=number]{font-family:var(--font-num);font-variant-numeric:tabular-nums;direction:ltr;text-align:center;font-size:22px;font-weight:500}
+.field textarea{min-height:84px;resize:vertical;line-height:1.5;font-size:16.5px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:5px;border-radius:18px;background:var(--lacquer);border:1px solid var(--line-soft)}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:grid;place-items:center;min-height:48px;border-radius:13px;font-weight:700;font-size:17px;cursor:pointer;color:var(--quiet);transition:background 220ms var(--spring-soft),color 220ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}
+.seg input:checked+label{background:var(--ceramic);color:var(--on-ceramic);box-shadow:inset 0 0 0 1px rgba(210,180,114,.4)}
+.seg input:focus-visible+label{outline:2px solid var(--gold-lo);outline-offset:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stepper{display:grid;grid-template-columns:54px 1fr 54px;gap:6px;direction:ltr}
+.stepper button{min-height:54px;border-radius:16px;border:1px solid var(--line);background:var(--lacquer);font-size:26px;font-weight:300;line-height:1;cursor:pointer;color:var(--print)}
+.row-toggle{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--lacquer);border:1px solid var(--line-soft);cursor:pointer;font-size:16.5px;font-weight:600}
+.row-toggle input{position:absolute;opacity:0;pointer-events:none}
+.sw{width:46px;height:28px;border-radius:999px;background:var(--track);flex:none;position:relative;transition:background 220ms ease}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:var(--lacquer-hi);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform 320ms var(--spring-pop)}
+.row-toggle input:checked+.sw{background:var(--ceramic)}
+.row-toggle input:checked+.sw::after{transform:translateX(-18px)}
+.row-toggle input:focus-visible+.sw{outline:2px solid var(--gold-lo);outline-offset:2px}
+#bdayBox{display:none}
+.screen:has(#bday:checked) #bdayBox{display:flex;animation:rise 340ms var(--spring-soft) both}
+</style>
+<section class="screen" data-screen="details" hidden>
+  <h2>כמה פרטים על החודש</h2>
+  <p class="sub">ארבעה פרטים, והחשבון מוכן.</p>
+  <span class="badge" id="exBadge" hidden>דוגמה מומצאת</span>
+  <p class="understood" id="scanNote" hidden></p>
+  <div class="field" data-in>
+    <span class="legend" id="ageLegend">בן או בת כמה היית בתחילת החודש?</span>
+    <div class="seg" role="radiogroup" aria-labelledby="ageLegend">
+      <input type="radio" name="band" id="band_u16" value="u16"><label for="band_u16">עד 16</label>
+      <input type="radio" name="band" id="band_16" value="16" checked><label for="band_16">16</label>
+      <input type="radio" name="band" id="band_17" value="17"><label for="band_17">17</label>
+      <input type="radio" name="band" id="band_18" value="18"><label for="band_18">18 ומעלה</label>
+    </div>
+  </div>
+  <div class="field" data-in>
+    <label for="month">על איזה חודש מדובר?</label>
+    <select id="month"><option value="2026-11" selected>נובמבר 2026</option></select>
+  </div>
+  <div class="field" data-in>
+    <label for="hours">כמה שעות עבדת?</label>
+    <div class="stepper"><button type="button" data-step="-1" aria-label="שעה פחות">−</button><input type="number" id="hours" inputmode="decimal" min="0" step="0.25" placeholder="0"><button type="button" data-step="1" aria-label="שעה נוספת">+</button></div>
+    <p class="hint">כולל משמרות ניסיון והכשרה.</p>
+  </div>
+  <div class="field" data-in>
+    <label for="paid">כמה כסף קיבלת? (₪)</label>
+    <input type="number" id="paid" inputmode="decimal" min="0" step="0.01" placeholder="0">
+    <p class="hint">על העבודה עצמה, בלי נסיעות ובלי טיפים.</p>
+  </div>
+  <label class="row-toggle tap" data-in><input type="checkbox" id="bday"><span class="sw"></span><span>היה לי יום הולדת באמצע החודש</span></label>
+  <div class="field" id="bdayBox"><label for="hoursAfter">כמה מהשעות עבדת מיום ההולדת ואילך?</label><input type="number" id="hoursAfter" inputmode="decimal" min="0" step="0.25" placeholder="0"></div>
+  <p class="hint warn" id="detailsErr" hidden></p>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;gap:5px;padding:14px 14px 15px;border-radius:20px;border:1.5px solid var(--line-soft);background:var(--lacquer);cursor:pointer;min-height:118px;transition:background 240ms var(--spring-soft),border-color 240ms ease,color 240ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}
+.tile input{position:absolute;opacity:0;pointer-events:none}
+.tile>svg.ic{width:27px;height:27px;color:var(--gold-ink);margin-bottom:4px;transition:color 240ms ease}
+.tile b{font-size:16.5px;line-height:1.22;font-weight:700}
+.tile span.d{font-size:13.5px;color:var(--quiet);line-height:1.3;transition:color 240ms ease}
+.tick{position:absolute;top:12px;inset-inline-end:12px;width:23px;height:23px;border-radius:50%;border:1.5px solid var(--track);display:grid;place-items:center;transition:background 200ms ease,border-color 200ms ease,transform 380ms var(--spring-pop)}
+.tick svg{width:13px;height:13px;stroke-width:2.6;stroke:var(--ceramic-lo);stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset 300ms 60ms ease}
+.tile:has(input:checked){background:var(--ceramic);border-color:var(--ceramic);color:var(--on-ceramic)}
+.tile:has(input:checked)>svg.ic{color:var(--gilt)}
+.tile:has(input:checked) span.d{color:var(--on-dark-quiet)}
+.tile:has(input:checked) .tick{background:#F6EAC4;border-color:#F6EAC4;transform:scale(1.08)}
+.tile:has(input:checked) .tick svg{stroke-dashoffset:0}
+.tile:has(input:focus-visible){outline:2px solid var(--gold-lo);outline-offset:2px}
+.xp{display:none;flex-direction:column;gap:10px;padding:14px 16px;border-radius:18px;background:var(--lacquer);border:1px solid var(--line-soft)}
+.xp>b{font-size:15.5px}
+.screen:has(#f_fine:checked) #x_fine,.screen:has(#f_ni:checked) #x_ni,.screen:has(#f_travel:checked) #x_travel{display:flex;animation:rise 340ms var(--spring-soft) both}
+.xp .field>label{font-size:14px;font-weight:400;color:var(--quiet)}
+.xp .field input[type=number]{font-size:19px;min-height:50px}
+</style>
+<section class="screen" data-screen="events" hidden>
+  <h2>מה קרה אצלך?</h2>
+  <p class="sub">לסמן רק מה שנכון. אפשר גם לא לסמן כלום.</p>
+  <div class="tiles">
+    <label class="tile" data-in><input type="checkbox" id="f_slip"><svg class="ic"><use href="#i-slip"/></svg><b>בלי תלוש שכר</b><span class="d">לא קיבלתי תלוש על החודש</span><i class="tick"><svg class="ic"><use href="#i-check"/></svg></i></label>
+    <label class="tile" data-in><input type="checkbox" id="f_trial"><svg class="ic"><use href="#i-glass"/></svg><b>ניסיון בלי תשלום</b><span class="d">משמרת ניסיון או הכשרה</span><i class="tick"><svg class="ic"><use href="#i-check"/></svg></i></label>
+    <label class="tile" data-in><input type="checkbox" id="f_travel"><svg class="ic"><use href="#i-bus"/></svg><b>בלי החזר נסיעות</b><span class="d">נסעתי בתחבורה ציבורית</span><i class="tick"><svg class="ic"><use href="#i-check"/></svg></i></label>
+    <label class="tile" data-in><input type="checkbox" id="f_fine"><svg class="ic"><use href="#i-ban"/></svg><b>קנס מהשכר</b><span class="d">שבירה, חוסר בקופה, איחור</span><i class="tick"><svg class="ic"><use href="#i-check"/></svg></i></label>
+    <label class="tile" data-in><input type="checkbox" id="f_late"><svg class="ic"><use href="#i-cal"/></svg><b>שכר באיחור</b><span class="d">הגיע אחרי ה-9 בחודש</span><i class="tick"><svg class="ic"><use href="#i-check"/></svg></i></label>
+    <label class="tile" data-in><input type="checkbox" id="f_ni"><svg class="ic"><use href="#i-shield"/></svg><b>ירד ביטוח לאומי</b><span class="d">ניכוי מהשכר שלי</span><i class="tick"><svg class="ic"><use href="#i-check"/></svg></i></label>
+    <label class="tile" data-in><input type="checkbox" id="f_hours"><svg class="ic"><use href="#i-clock"/></svg><b>יותר מדי שעות</b><span class="d">מעל 8 ביום או 40 בשבוע</span><i class="tick"><svg class="ic"><use href="#i-check"/></svg></i></label>
+    <label class="tile" data-in><input type="checkbox" id="f_night"><svg class="ic"><use href="#i-moon"/></svg><b>עבודה בלילה</b><span class="d">אחרי 22:00, או 20:00 מתחת ל-16</span><i class="tick"><svg class="ic"><use href="#i-check"/></svg></i></label>
+    <label class="tile" data-in><input type="checkbox" id="f_brk"><svg class="ic"><use href="#i-cup"/></svg><b>בלי הפסקה</b><span class="d">6 שעות ומעלה ברצף</span><i class="tick"><svg class="ic"><use href="#i-check"/></svg></i></label>
+    <label class="tile" data-in><input type="checkbox" id="f_rest"><svg class="ic"><use href="#i-sun"/></svg><b>עבדתי ביום המנוחה</b><span class="d">למשל בשבת</span><i class="tick"><svg class="ic"><use href="#i-check"/></svg></i></label>
+    <label class="tile" data-in><input type="checkbox" id="f_notice"><svg class="ic"><use href="#i-doc"/></svg><b>בלי הודעה בכתב</b><span class="d">על תנאי העבודה שלי</span><i class="tick"><svg class="ic"><use href="#i-check"/></svg></i></label>
+  </div>
+  <div class="xp" id="x_travel"><b>החזר נסיעות</b><div class="pair"><div class="field"><label for="travelDays">בכמה ימים עבדת?</label><input type="number" id="travelDays" inputmode="numeric" min="0" step="1" placeholder="0"></div><div class="field"><label for="travelCost">הלוך ושוב ליום (₪)</label><input type="number" id="travelCost" inputmode="decimal" min="0" step="0.1" placeholder="0"></div></div></div>
+  <div class="xp" id="x_fine"><b>הקנס</b><div class="field"><label for="fineAmt">כמה הורידו? (₪) אפשר להשאיר ריק</label><input type="number" id="fineAmt" inputmode="decimal" min="0" step="0.01" placeholder="0"></div></div>
+  <div class="xp" id="x_ni"><b>ביטוח לאומי</b><div class="field"><label for="niAmt">כמה הורידו? (₪) אפשר להשאיר ריק</label><input type="number" id="niAmt" inputmode="decimal" min="0" step="0.01" placeholder="0"></div></div>
+</section>
+
+<style>
+.verdict{position:relative;border-radius:28px;padding:22px 20px 20px;color:var(--on-ceramic);background:var(--gloss);box-shadow:inset 0 0 0 1px rgba(210,180,114,.4),0 24px 40px -28px rgba(7,38,27,.9);display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.verdict h2{font-size:25px;color:var(--on-ceramic);max-width:calc(100% - 70px)}
+.screen[data-screen="verdict"]{padding-top:26px}
+.amount{margin-top:12px;font-family:var(--font-num);font-size:min(70px,17.5vw);font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--gold-hi);direction:ltr;text-align:right;unicode-bidi:isolate}
+.amount.calm{font-family:var(--font-display);font-weight:400;font-size:48px;direction:rtl}
+.verdict p{color:var(--on-dark-quiet);font-size:15.5px}
+.vseal{position:absolute;top:12px;left:12px;width:58px;height:58px;border-radius:50%;background:var(--seal);padding:4px;transform:rotate(-10deg)}
+.vseal>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--ceramic-lo);color:var(--gold-hi);font-family:var(--font-display);font-size:11.5px;line-height:1.05;text-align:center}
+.meter{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.meter .track{display:flex;gap:2px;height:14px;direction:rtl}
+.meter .got{background:var(--gilt);border-radius:4px;min-width:4px;transform-origin:right center}
+.meter .miss{border-radius:4px;min-width:4px;background:repeating-linear-gradient(135deg,rgba(250,250,248,.5) 0 2px,rgba(250,250,248,0) 2px 6px);box-shadow:inset 0 0 0 1.5px rgba(250,250,248,.6)}
+.meter .keys{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;color:var(--on-ceramic)}
+.meter .keys span{display:inline-flex;align-items:center;gap:7px}
+.meter .k{width:12px;height:12px;border-radius:3px;background:var(--gilt)}
+.meter .k.m{background:repeating-linear-gradient(135deg,rgba(250,250,248,.6) 0 2px,rgba(250,250,248,0) 2px 5px);box-shadow:inset 0 0 0 1.5px rgba(250,250,248,.6)}
+.tally{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:13.5px;font-weight:700}
+.tally .pill{background:rgba(250,250,248,.12);color:var(--on-ceramic)}
+.pill.breach{background:var(--urgent-bg);color:var(--urgent-text)}
+.pill.check{background:var(--check-bg);color:var(--gold-ink)}
+.pill.ok{background:var(--ok-bg);color:var(--print)}
+.frow{border-top:1px solid var(--line-soft)}
+.frow:first-child{border-top:0}
+.frow>button{width:100%;display:grid;grid-template-columns:44px 1fr 20px;gap:12px;align-items:center;padding:13px 0;background:none;border:0;text-align:start;cursor:pointer}
+.frow .ico{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:var(--urgent-bg);color:var(--urgent-text)}
+.frow.check .ico{background:var(--check-bg);color:var(--gold-ink)}
+.frow .t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.frow .t b{font-size:16.5px;line-height:1.28;font-weight:700}
+.frow .t .m{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.frow .chev{width:20px;height:20px;color:var(--quiet);transition:transform 320ms var(--spring-soft)}
+.frow>button[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.fbody{overflow:hidden}
+.fbody>div{display:flex;flex-direction:column;gap:8px;padding:0 0 16px;padding-inline-start:56px;font-size:15.5px}
+.fbody .claim{font-weight:700}
+.fbody .law{font-size:13.5px;color:var(--quiet)}
+.oklist{display:flex;flex-wrap:wrap;gap:8px}
+.calc summary{font-family:var(--font-display);font-size:25px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.calc summary::-webkit-details-marker{display:none}
+.calc summary svg{width:20px;height:20px;color:var(--quiet);transition:transform 320ms var(--spring-soft)}
+.calc[open] summary svg{transform:rotate(180deg)}
+.slip{font-size:15.5px;margin-top:8px}
+.slip .row{display:flex;align-items:baseline;gap:8px;padding:9px 0}
+.slip .row+.row{border-top:1px dashed var(--line)}
+.slip .row i{flex:1;border-bottom:1px dotted var(--track);transform:translateY(-4px)}
+.slip .row.total{font-weight:700;font-size:17px}
+.slip .row.total .n{color:var(--urgent-text)}
+.slip .row.fine .n{color:var(--print)}
+.listy{margin:8px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.listy.src li{color:var(--quiet)}
+</style>
+<section class="screen" data-screen="verdict" hidden>
+  <div class="verdict" id="verdict">
+    <div class="vdial" id="vDial" aria-hidden="true"></div>
+    <h2 id="vTitle">חוות דעת</h2>
+    <div class="amount" id="vAmount">₪0.00</div>
+    <p id="vNote"></p>
+    <div class="meter" id="meter" role="img" hidden>
+      <div class="track"><span class="got" id="mGot"></span><span class="miss" id="mMiss"></span></div>
+      <div class="keys"><span><i class="k"></i>קיבלת <b class="n" id="mGotV"></b></span><span id="mMissK"><i class="k m"></i>חסר <b class="n" id="mMissV"></b></span></div>
+    </div>
+    <div class="tally" id="vTally"></div>
+  </div>
+  <button type="button" class="btn" id="askCase"><svg class="ic"><use href="#i-spark"/></svg>לשאול את היועץ על התיק</button>
+  <div class="panel"><h3>הממצאים</h3><div id="findings"></div></div>
+  <div class="panel" id="okPanel"><h3>נבדק ותקין</h3><div class="oklist" id="okList"></div></div>
+  <details class="panel calc"><summary>איך חישבנו<svg class="ic"><use href="#i-chev"/></svg></summary><div class="slip" id="slipCalc"></div></details>
+</section>
+
+<style>
+.letter-wrap{position:relative}
+#letter{width:100%;min-height:330px;padding:16px 16px 84px;border-radius:20px;border:1px solid var(--line);background:var(--lacquer-hi);font-size:16px;line-height:1.6;resize:vertical}
+.stamp{position:absolute;left:14px;bottom:18px;width:64px;height:64px;border-radius:50%;background:var(--seal);padding:4px;pointer-events:none;transform:rotate(-12deg);opacity:.94}
+.stamp>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--ceramic);color:var(--gold-hi);font-family:var(--font-display);font-size:13px;line-height:1.05;text-align:center}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.actions .btn{flex:1 1 150px}
+</style>
+<section class="screen" data-screen="letter" hidden>
+  <h2>ההודעה למעסיק</h2>
+  <p class="sub">מוכנה להעתקה, עם החוק שמאחורי כל סעיף. אפשר לערוך לפני ששולחים. הכלי לא שולח כלום לאף אחד.</p>
+  <button type="button" class="lsum tap" id="letterSum" data-in></button>
+  <div class="field" data-in>
+    <span class="legend" id="toneLegend">באיזה טון?</span>
+    <div class="seg two" role="radiogroup" aria-labelledby="toneLegend">
+      <input type="radio" name="tone" id="tone_polite" value="polite" checked><label for="tone_polite">מנומס</label>
+      <input type="radio" name="tone" id="tone_formal" value="formal"><label for="tone_formal">רשמי ותקיף</label>
+    </div>
+  </div>
+  <div class="letter-wrap" data-in>
+    <textarea id="letter" aria-label="טקסט ההודעה" spellcheck="false"></textarea>
+    <div class="stamp" id="stamp" aria-hidden="true"><span>נבדק<br>מול החוק</span></div>
+  </div>
+  <div class="actions" data-in>
+    <button type="button" class="btn gold" id="copyBtn"><svg class="ic"><use href="#i-copy"/></svg>להעתיק</button>
+    <button type="button" class="btn" id="aiBtn" disabled><svg class="ic"><use href="#i-spark"/></svg>לנסח עם AI</button>
+  </div>
+  <p class="hint" id="aiHint">בודק אם ניסוח ב-AI זמין בתצוגה הזו. עד אז ההודעה נכתבת מתבנית קבועה.</p>
+  <div class="field" data-in><label for="employer">שם המעסיק או מקום העבודה (לא חובה)</label><input type="text" id="employer" autocomplete="off" placeholder="למשל: אולמי הגן"></div>
+  <div class="field" data-in><label for="notes">משהו שחשוב שה-AI יזכיר בהודעה (לא חובה)</label><textarea id="notes" placeholder="למשל: דיברנו על זה כבר פעמיים בעל פה"></textarea></div>
+</section>
+
+<style>
+.ladder{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ladder li{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line-soft)}
+.ladder li:first-child{border-top:0;padding-top:4px}
+.ladder .num{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--font-num);font-weight:600;background:var(--ceramic);color:var(--gold-hi)}
+.ladder b{display:block;font-size:17.5px}
+.ladder span{font-size:15.5px}
+.tel{font-family:var(--font-num);font-weight:600;unicode-bidi:isolate;direction:ltr;display:inline-block}
+</style>
+<section class="screen" data-screen="next" hidden>
+  <h2>מה עושים עכשיו</h2>
+  <div class="panel" data-in>
+    <ol class="ladder">
+      <li><span class="num">1</span><div><b>פונים למעסיק</b><span>שולחים את המכתב או מדברים איתו. שומרים צילומי מסך של סידור העבודה, של ההעברות ושל ההתכתבות.</span></div></li>
+      <li><span class="num">2</span><div><b>מתייעצים בחינם</b><span>הנוער העובד והלומד: <span class="tel">*1121</span> או <span class="tel">054-4001100</span>, וטופס פנייה באתר <a href="https://minimum.org.il" rel="noopener">minimum.org.il</a>.</span></div></li>
+      <li><span class="num">3</span><div><b>מגישים תלונה למשרד העבודה</b><span>מינהל ההסדרה והאכיפה: <span class="tel">*2570</span>, או <a href="https://www.gov.il/he/service/work-rights-violation-complaints" rel="noopener">טופס התלונה ב-gov.il</a>.</span></div></li>
+      <li><span class="num">4</span><div><b>תביעה בבית הדין האזורי לעבודה</b><span>על שכר שהגיע באיחור: תביעה לפיצויי הלנה מגישים בתוך 60 יום מהיום שהשכר התקבל. כדאי להתייעץ לפני, בצעד 2.</span></div></li>
+    </ol>
+  </div>
+  <p class="hint" id="savedNote" data-in hidden>הבדיקה נשמרה ב"התיקים שלי", רק בדפדפן הזה.</p>
+  <details class="panel calc" data-in><summary>מה הכלי לא בודק<svg class="ic"><use href="#i-chev"/></svg></summary>
+    <ul class="listy">
+      <li>טיפים, וחלוקה שלהם בין העובדים.</li>
+      <li>חניכים לפי חוק החניכות, שיש להם שכר מינימום נפרד.</li>
+      <li>צווי הרחבה והסכמים קיבוציים של ענפים מסוימים, שיכולים לתת יותר מהמינימום.</li>
+      <li>היתרים מיוחדים לעבודת לילה, וחופשות לימודים, שבהן השעות המותרות שונות.</li>
+      <li>חופשה שנתית, דמי חגים ופיצויי פיטורים.</li>
+    </ul>
+  </details>
+  <details class="panel calc" data-in><summary>המקורות<svg class="ic"><use href="#i-chev"/></svg></summary><ul class="listy src" id="sources"></ul></details>
+  <p class="legal" data-in>התעריפים בתוקף מ-1.4.2026 ומתעדכנים בכל אפריל. התקרה היומית להחזר נסיעות, 22.60 ₪, לקוחה מפרסום משנת 2024 וכדאי לוודא אותה. הדף נותן מידע כללי, אינו מחליף ייעוץ משפטי ואינו מייצג אף אחד.</p>
+</section>
+
+
+<section class="screen" data-screen="stats" hidden>
+  <h2>נתונים מהשטח</h2>
+  <p class="sub">סיכום של דיווחים שבני נוער שלחו מרצונם בסוף בדיקה. בלי שמות ובלי מעסיקים.</p>
+  <div class="seg two" role="radiogroup" aria-label="איזה נתונים להציג">
+    <input type="radio" name="stMode" id="stMode_real" value="real" checked><label for="stMode_real">דיווחים אמיתיים</label>
+    <input type="radio" name="stMode" id="stMode_demo" value="demo"><label for="stMode_demo">נתוני דוגמה</label>
+  </div>
+  <p class="demo-banner" id="stDemo" hidden>נתוני דוגמה מומצאים, להמחשה בלבד. אלה לא דיווחים אמיתיים.</p>
+  <div id="stBody"></div>
+  <details class="panel calc"><summary>איך זה עובד<svg class="ic"><use href="#i-chev"/></svg></summary>
+    <ul class="listy">
+      <li>דיווח נשלח רק אם בחרת בזה בסוף בדיקה וסימנת הסכמה.</li>
+      <li>נשמרים רק ענף, עיר, החודש, ואילו זכויות נבדקו ובאילו נמצאה בעיה. בלי שם, בלי שם מעסיק, בלי סכומים, בלי טקסט חופשי ובלי תמונה.</li>
+      <li>ענף או עיר מוצגים רק כשיש בהם דיווחים מ-3 אנשים שונים לפחות, כדי שאי אפשר יהיה לזהות מי דיווח, ושאדם אחד לא יוכל להטות את התמונה.</li>
+      <li>האחוז מחושב רק מתוך הדיווחים שבהם הזכות הזו נבדקה.</li>
+      <li>אלה דיווחים של משתמשים לפי מה שסיפרו לכלי. הם לא הפרות שנבדקו או שאושרו, ולא קביעה לגבי מעסיק כלשהו.</li>
+    </ul>
+    <p class="hint" style="margin-top:10px">שלחת דיווח ורוצה לבטל? <button type="button" class="linkish" id="stDelete">למחוק את הדיווחים שלי</button></p>
+    <p class="share-status" id="stDelStatus" aria-live="polite"></p>
+  </details>
+</section>
+
+<div class="panel share" id="sharePanel" hidden>
+  <h3>לעזור לבני נוער אחרים</h3>
+  <p>אפשר להוסיף את התוצאה לסטטיסטיקה לפי ענף ועיר, בלי שם ובלי שם המעסיק. ככה רואים איפה פוגעים בזכויות הכי הרבה. לא חובה.</p>
+  <div id="shareForm" style="display:flex;flex-direction:column;gap:12px">
+    <div class="field"><label for="shSector">באיזה ענף עבדת?</label><select id="shSector"><option value="">לבחור ענף</option></select></div>
+    <div class="field"><label for="shCity">באיזו עיר?</label><select id="shCity"><option value="">לבחור עיר</option></select></div>
+    <div class="preview" id="shPreview"></div>
+    <label class="row-toggle tap"><input type="checkbox" id="shConsent"><span class="sw"></span><span>כן, לשלוח רק את מה שכתוב למעלה, בלי שם</span></label>
+    <button type="button" class="btn primary wide" id="shSend" disabled>לשלוח דיווח אנונימי</button>
+    <p class="hint">כל השאר נשאר רק במכשיר שלך: השעות, הסכומים, התלוש, שם המעסיק וההודעה למעסיק. הדיווח נשמר תחת קוד חשבון בלי שם, כדי שתוכל למחוק אותו אחר כך.</p>
+  </div>
+  <div class="ok" id="shareDone" hidden>
+    <p>תודה, הדיווח נוסף לנתונים. הוא יופיע רק כשיהיו לפחות 3 אנשים שונים באותו ענף או באותה עיר.</p>
+    <button type="button" class="btn wide" id="shView">לראות את הנתונים מהשטח</button>
+  </div>
+  <p class="share-status" id="shStatus" aria-live="polite"></p>
+</div>
+
+</main>
+
+<style>
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:40;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border-top:1px solid var(--line-soft)}
+.bar>div{max-width:520px;margin:0 auto;display:flex;gap:10px}
+.bar .btn.primary{flex:1}
+.bar .btn.back{padding:0 16px;font-weight:600;font-size:16px;background:transparent}
+</style>
+<nav class="bar" id="bar" hidden aria-label="ניווט בין השלבים"><div><button type="button" class="btn back" id="backBtn">חזרה</button><button type="button" class="btn primary" id="nextBtn">המשך</button></div></nav>
+
+<style>
+/* מ-Personal OS: הקפיצים המדויקים, והגיליון שהמסך נסוג מאחוריו. */
+@supports (animation-timing-function:linear(0,1)){:root{--spring-soft:linear(0,0.07,0.22,0.39,0.548,0.68,0.784,0.861,0.915,0.952,0.975,0.99,0.998,1.002,1.004,1.004,1.004,1.003,1);--spring-pop:linear(0,0.08,0.268,0.496,0.717,0.9,1.031,1.11,1.144,1.145,1.123,1.091,1.057,1.027,1.004,0.989,0.98,0.978,0.98,0.984,0.989,0.994,0.998,1.001,1)}}
+.entering,.entering *{transition:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.roll{display:inline-flex;direction:ltr}
+.rd{display:inline-block;height:1em;overflow:hidden}
+.rs{display:flex;flex-direction:column;will-change:transform}
+.rs span,.rc{display:block;height:1em;line-height:1}
+.frow .chev{transform:scaleX(-1)}
+main{transition:transform 440ms var(--spring-soft)}
+html.sheet-open,html.sheet-open body{overflow:hidden}
+html.sheet-open main{transform:translateY(10px) scale(.94)}
+.sheet-dim{position:fixed;inset:0;z-index:60;background:rgba(5,7,10,.5);opacity:0;pointer-events:none;transition:opacity 320ms ease}
+html.sheet-open .sheet-dim{opacity:1;pointer-events:auto}
+.sheet{position:fixed;inset-inline:0;bottom:0;z-index:61;max-width:560px;margin:0 auto;max-height:86%;display:flex;flex-direction:column;background:var(--lacquer);border-radius:30px 30px 0 0;box-shadow:0 -20px 50px -20px rgba(0,0,0,.5);visibility:hidden;transform:translateY(105%);transition:transform 440ms var(--spring-soft),visibility 0s 440ms}
+.sheet.on{visibility:visible;transform:none;transition:transform 440ms var(--spring-soft)}
+#advisor{height:88%}
+.adv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 18px 8px;flex:none}
+.adv-head h3{font-size:30px}
+.adv-body{flex:1;overflow:auto;padding:6px 16px 10px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.msg{max-width:88%;padding:11px 14px;border-radius:18px;font-size:16px;line-height:1.5}
+.msg.user{align-self:flex-end;background:var(--ceramic);color:var(--on-ceramic);border-end-end-radius:6px}
+.msg.bot{align-self:flex-start;background:var(--lacquer-lo);border:1px solid var(--line-soft);border-end-start-radius:6px}
+.msg .src{margin-top:6px;font-size:13px;color:var(--quiet)}
+.adv-chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 16px 8px;flex:none}
+.adv-chips button{font-size:14.5px;font-weight:600;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--lacquer-hi);cursor:pointer;text-align:start}
+.adv-form{display:flex;gap:8px;padding:6px 16px;flex:none}
+.adv-form input{flex:1;min-width:0;min-height:52px;padding:0 16px;border-radius:17px;border:1px solid var(--line);background:var(--lacquer-hi);font-size:17px}
+.adv-note{padding:0 18px calc(12px + env(safe-area-inset-bottom,0px));flex:none;font-size:12.5px;color:var(--quiet)}
+.sheet .grip{width:42px;height:5px;border-radius:3px;background:var(--track);margin:10px auto 4px;flex:none}
+.sh-body{overflow:auto;padding:8px 20px 8px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}
+.sh-head{display:flex;align-items:center;gap:12px}
+.sh-head .ico{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--urgent-bg);color:var(--urgent-text);flex:none}
+.sh-head.check .ico{background:var(--check-bg);color:var(--gold-ink)}
+.sh-body h3{font-size:30px}
+.sh-body p{font-size:16.5px}
+.sh-claim{padding:14px 16px;border-radius:18px;background:var(--lacquer-lo);border:1px solid var(--line-soft);font-weight:700}
+.sh-law{font-size:14px;color:var(--quiet)}
+.sh-foot{padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));flex:none}
+.sh-foot .btn{width:100%}
+</style>
+<div class="sheet-dim" id="sheetDim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="grip" aria-hidden="true"></div>
+  <div class="sh-body" id="sheetBody"></div>
+  <div class="sh-foot"><button type="button" class="btn primary" id="sheetClose">הבנתי</button></div>
+</div>
+<div class="sheet" id="advisor" role="dialog" aria-modal="true" aria-labelledby="advTitle">
+  <div class="grip" aria-hidden="true"></div>
+  <div class="adv-head"><h3 id="advTitle">היועץ</h3><button type="button" class="btn sm" id="advClose">לסגור</button></div>
+  <div class="adv-body" id="advBody" aria-live="polite"></div>
+  <div class="adv-chips" id="advChips"></div>
+  <form class="adv-form" id="advForm"><input type="text" id="advInput" placeholder="שאלה על זכויות בעבודה" autocomplete="off" aria-label="שאלה ליועץ"><button type="submit" class="btn primary sm" id="advSend">לשלוח</button></form>
+  <p class="adv-note">עונה רק לפי טבלת החוקים של הכלי. מידע כללי, לא ייעוץ משפטי.</p>
+</div>
+
+<style>
+/* שכבת היוקרה: רקע גיושה, קווי זהב דקים, טקסט בנייר זהב, ולוח 12 הזכויות. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 55% at 50% -8%,rgba(18,70,52,.6),rgba(6,11,9,0) 62%),repeating-radial-gradient(circle at 50% -18%,rgba(210,180,114,.05) 0 1px,rgba(0,0,0,0) 1px 8px),repeating-conic-gradient(from 0deg at 50% -18%,rgba(210,180,114,.035) 0 .7deg,rgba(0,0,0,0) .7deg 5deg),linear-gradient(180deg,#07120E,#050807)}
+::selection{background:rgba(210,180,114,.35)}
+input,textarea{caret-color:var(--gold)}
+.foil{background:var(--foil);background-size:240% 100%;background-position:50% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.island{box-shadow:0 14px 34px -12px rgba(0,0,0,.9),inset 0 0 0 1px rgba(210,180,114,.3)}
+.panel,.composer,.xp,.row-toggle,.seg,.tile,.stepper button{border-color:var(--hair)}
+.composer{background:linear-gradient(180deg,rgba(250,250,248,.055),rgba(250,250,248,.025))}
+.composer:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(210,180,114,.14),var(--card-shadow)}
+.btn{background:rgba(250,250,248,.05);border-color:var(--hair);color:var(--print)}
+.btn.primary,.btn.gold{border:0;color:#1B1506;background:linear-gradient(172deg,#F6EAC4,#D2B472 52%,#B28E46);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(111,86,39,.6),0 14px 26px -14px rgba(210,180,114,.6)}
+.composer-bar .btn.cam{background:rgba(250,250,248,.05);border-color:var(--hair)}
+.bar{border-top-color:var(--hair)}
+.bar .btn.back{background:transparent}
+.tile:has(input:checked){background:var(--gloss);border-color:var(--gold)}
+.seg input:checked+label{background:var(--gloss);box-shadow:inset 0 0 0 1px rgba(210,180,114,.6)}
+.verdict{box-shadow:inset 0 0 0 1px rgba(210,180,114,.6),inset 0 0 0 5px #0A2A1F,inset 0 0 0 6px rgba(210,180,114,.22),0 30px 60px -30px rgba(0,0,0,.9)}
+.verdict h2{max-width:calc(100% - 104px)}
+.amount{font-weight:500;color:var(--gold-hi)}
+.amount .rs span,.amount .rc{background:var(--foil);background-size:260% 100%;background-position:50% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sheet{background:#0C1512;box-shadow:0 -1px 0 var(--hair),0 -30px 60px -20px rgba(0,0,0,.9)}
+.sheet-dim{background:rgba(0,0,0,.62)}
+.msg.bot{background:rgba(250,250,248,.05);border-color:var(--hair)}
+.msg.user{background:var(--gloss);box-shadow:inset 0 0 0 1px rgba(210,180,114,.35)}
+.understood{border:1px solid var(--hair)}
+.crest{width:86px;height:86px;flex:none}
+.vdial{position:absolute;top:14px;left:14px;width:92px;height:92px}
+.dial{display:block;width:100%;height:100%;overflow:visible}
+.dial .bz{fill:none;stroke:rgba(210,180,114,.6);stroke-width:1}
+.dial .bz.in{stroke:rgba(210,180,114,.26)}
+.dial .tk{stroke:rgba(210,180,114,.32);stroke-width:1}
+.dial .mk{fill:rgba(210,180,114,.2);stroke:none;transition:fill 240ms ease}
+.dial .mk.on{fill:#F0DCA4}
+.dial .mk.breach{fill:#FF7A66}
+.dial .mk.check{fill:rgba(240,220,164,.12);stroke:#F0DCA4;stroke-width:1.4}
+.dial .hand{stroke:#F6EAC4;stroke-width:1.6;stroke-linecap:round}
+.dial .hub{fill:#0A2A1F;stroke:rgba(210,180,114,.75);stroke-width:1.2}
+.dial .hubic{fill:none;stroke:#F6EAC4;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.dial.nohand .hand{display:none}
+.veil{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:radial-gradient(80% 60% at 50% 45%,rgba(15,58,44,.55),rgba(3,6,5,.96) 70%),#030605}
+.veil-in{display:flex;flex-direction:column;align-items:center;gap:22px;padding:24px;text-align:center}
+.veil-in .big{width:min(64vw,260px);height:min(64vw,260px)}
+.veil-in p{font-family:var(--font-display);font-size:30px;color:var(--gold-hi);min-height:1.2em}
+.veil-in small{font-size:15px;color:var(--quiet)}
+.composer-bar .btn.primary{min-width:0;padding:0 14px}
+.composer-bar .btn.cam{padding:0 13px}
+.lsum{display:flex;flex-direction:column;gap:4px;align-items:flex-start;width:100%;padding:14px 16px;border-radius:18px;border:1px solid var(--hair);background:var(--gloss);color:var(--on-ceramic);text-align:start;cursor:pointer}
+.lsum .lsum-t{font-size:17px;font-weight:700}
+.lsum .lsum-a{font-size:14.5px;color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px}
+.pill.na{background:transparent;border:1px dashed var(--line);color:var(--quiet);font-weight:600}
+.na-k{flex:1 1 100%;font-size:14.5px;color:var(--quiet);margin-top:6px}
+.btn.mic{flex:0 0 54px;width:54px;min-width:54px;padding:0;justify-content:center}
+.btn.mic.rec{background:var(--urgent-bg);border-color:var(--urgent);color:var(--urgent-text)}
+.btn.mic.rec .ic{animation:micPulse 1.1s ease-in-out infinite}
+@keyframes micPulse{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.btn.mic.rec .ic{animation:none}}
+.thread .msg.memo{max-width:100%;width:100%;display:flex;flex-direction:column;gap:10px;padding:16px;scroll-margin-top:96px}
+.memo .memo-k{font-family:var(--font-display);font-size:22px;line-height:1.25;color:var(--gold-hi);margin-top:8px}
+.memo-find{list-style:none;display:flex;flex-direction:column;gap:8px;padding:0;margin:0}
+.memo-row{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:8px 12px;border-radius:14px;border:1px solid var(--hair);background:rgba(250,250,248,.04);color:var(--print);text-align:start;font-size:16.5px;cursor:pointer}
+.memo-row .pill{flex:none}
+.memo-row .memo-t{flex:1;min-width:0;font-weight:600}
+.memo-row .memo-n{flex:none;font-family:var(--font-num);font-weight:500;color:var(--gold-hi);direction:ltr}
+.memo-miss{margin:0;padding-inline-start:24px;display:flex;flex-direction:column;gap:7px;font-size:17px}
+.memo-miss li::marker{color:var(--gold);font-family:var(--font-num)}
+.memo .memo-foot{font-size:15px;color:var(--quiet)}
+.reply{flex:1 1 100%;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:22px;border:1px solid var(--hair);background:linear-gradient(180deg,rgba(250,250,248,.055),rgba(250,250,248,.025))}
+.reply:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(210,180,114,.14)}
+.reply textarea{width:100%;min-height:88px;border:0;background:none;resize:none;font:inherit;font-size:17.5px;line-height:1.5;color:var(--print);padding:4px 6px;outline:none}
+.reply-bar{display:flex;gap:10px}
+.reply-bar .btn.primary{flex:1}
+.answers .reply-alt{flex:1 1 100%}
+.answers .reply-alt .rest{flex:0 0 auto}
+.film{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--hair);background:#000;margin-top:14px}
+.film-note{font-size:15px;color:var(--quiet);margin-top:12px}
+</style>
+<div class="veil" id="veil" hidden aria-hidden="true"><div class="veil-in"><div class="big" id="veilDial"></div><p id="veilText">עובר על 12 הזכויות</p><small>כל סימן בלוח הוא זכות אחת</small></div></div>
+
+<script>
+/*ENGINE-START*/
+const ML = (() => {
+  const MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+  // שכר מינימום לשעה. מקור: כל-זכות "שכר מינימום לנוער" (עודכן 30.11.2026), ביטוח לאומי (מבוגרים).
+  const RATES = [
+    { from: '2026-04', to: '9999-12', u16: 26.07, '16': 27.94, '17': 30.92, '18': 35.40 },
+    { from: '2025-04', to: '2026-03', u16: 25.28, '16': 27.09, '17': 29.97, '18': 34.33 }
+  ];
+  const NEXT = { u16: '16', '16': '17', '17': '18', '18': '18' };
+  const TRAVEL_CAP = 22.60;
+  const KZ = 'https://www.kolzchut.org.il/he/';
+  const SRC = {
+    min:    { name: 'כל-זכות: שכר מינימום לנוער', date: '30.11.2026', url: KZ + 'שכר_מינימום_לנוער' },
+    pay:    { name: 'כל-זכות: תשלום שכר לבני נוער', date: '30.11.2026', url: KZ + 'תשלום_שכר_לבני_נוער' },
+    guide:  { name: 'כל-זכות: זכותון נוער עובד', date: '21.6.2026', url: KZ + 'זכותון_נוער_עובד' },
+    hours:  { name: 'כל-זכות: יום עבודה ושעות עבודה לנוער', date: '22.6.2026', url: KZ + 'יום_עבודה_ושעות_עבודה_לנוער' },
+    brk:    { name: 'כל-זכות: הפסקות בעבודה לנוער', date: '23.6.2026', url: KZ + 'הפסקות_בעבודה_לנוער' },
+    night:  { name: 'כל-זכות: איסור העסקת נוער בעבודת לילה', date: '10.12.2025', url: KZ + 'איסור_העסקת_נוער_בעבודת_לילה' },
+    notice: { name: 'כל-זכות: הודעה על תנאי העבודה', date: '', url: KZ + 'הודעה_על_תנאי_העבודה' },
+    late:   { name: 'כל-זכות: מועד תשלום השכר', date: '', url: KZ + 'מועד_תשלום_השכר' },
+    travel: { name: 'כל-זכות: החזר הוצאות נסיעה', date: '', url: KZ + 'החזר_הוצאות_נסיעה' },
+    mol:    { name: 'משרד העבודה: זכויות בני נוער עובדים', date: '', url: 'https://www.gov.il/he/departments/guides/rights-of-working-youth' },
+    btl:    { name: 'ביטוח לאומי: שכר מינימום', date: '1.4.2026', url: 'https://www.btl.gov.il/Mediniyut/GeneralData/Pages/שכר%20מינימום.aspx' },
+    noal:   { name: 'הנוער העובד והלומד: מוקד זכויות', date: '', url: 'https://minimum.org.il' }
+  };
+  const CHECKS = ['שכר מינימום','משמרת ניסיון','תלוש שכר','הודעה על תנאי העבודה','מועד התשלום','קנסות וניכויים','ביטוח לאומי','החזר נסיעות','שעות עבודה','עבודת לילה','הפסקות','מנוחה שבועית'];
+
+  const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
+  const num = x => { const v = parseFloat(x); return isFinite(v) && v > 0 ? v : 0; };
+  const fmt = x => r2(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const monthName = m => { const [y, mm] = String(m).split('-'); return MONTHS[(+mm || 1) - 1] + ' ' + y; };
+
+  function rateFor(month, band) {
+    const row = RATES.find(r => month >= r.from && month <= r.to) || RATES[0];
+    return row[band];
+  }
+
+  function assess(inp) {
+    const band = NEXT[inp.band] ? inp.band : '16';
+    const youth = band !== '18';
+    const month = inp.month || '2026-11';
+    const hours = num(inp.hours), paid = num(inp.paid);
+    const f = inp.facts || {};
+    const rate = rateFor(month, band), nextRate = rateFor(month, NEXT[band]);
+    const hA = inp.bday ? Math.min(num(inp.hoursAfter), hours) : 0;
+    const due = r2((hours - hA) * rate + hA * nextRate);
+    const shortfall = hours > 0 ? Math.max(0, r2(due - paid)) : 0;
+    const out = [];
+    const add = o => out.push(o);
+
+    // 1. שכר מינימום
+    if (!hours) {
+      add({ id: 'wage', status: 'check', icon: 'coin', title: 'שכר מינימום: חסרות שעות', text: 'בלי מספר השעות אי אפשר לחשב כמה מגיע לך.', law: 'חוק שכר מינימום, תשמ"ז-1987', src: 'min' });
+    } else if (shortfall > 0.5) {
+      add({ id: 'wage', status: 'breach', icon: 'coin', amount: shortfall, title: 'שילמו לך פחות משכר המינימום',
+        text: 'עבדת ' + hours + ' שעות. לפי שכר המינימום ' + (youth ? 'לגילך' : 'למבוגרים') + (hA ? ', עם שינוי התעריף מיום ההולדת,' : ' (' + fmt(rate) + ' ₪ לשעה)') + ' מגיעים לך לפחות ' + fmt(due) + ' ₪, וקיבלת ' + fmt(paid) + ' ₪.',
+        claim: 'אפשר לדרוש את ההפרש: ' + fmt(shortfall) + ' ₪. אי אפשר לוותר על שכר מינימום, גם לא בהסכמה.',
+        law: 'חוק שכר מינימום, תשמ"ז-1987; תקנות שכר מינימום (נוער עובד וחניכים), תשמ"ח-1987', src: 'min',
+        demand: 'עבדתי ' + hours + ' שעות. לפי שכר המינימום ' + (youth ? 'לגילי' : 'בחוק') + (hA ? ' (התעריף משתנה מיום ההולדת)' : ' (' + fmt(rate) + ' ₪ לשעה)') + ' מגיעים לי לפחות ' + fmt(due) + ' ₪, וקיבלתי ' + fmt(paid) + ' ₪. חסרים ' + fmt(shortfall) + ' ₪.' });
+    } else {
+      add({ id: 'wage', status: 'ok', title: 'שכר מינימום' });
+    }
+    // 2. משמרת ניסיון
+    if (f.trial) add({ id: 'trial', status: 'breach', icon: 'glass', title: 'משמרת ניסיון או הכשרה בלי תשלום',
+      text: 'משלמים על כל שעת עבודה מהשעה הראשונה, גם בתקופת ניסיון, בהתלמדות, בהכשרה ובימי הכנה, ולפחות שכר מינימום.',
+      claim: 'אפשר לדרוש תשלום על השעות האלה. אם הכנסת אותן למספר השעות למעלה, הן כבר בתוך החשבון.',
+      law: 'חוק הגנת השכר, תשי"ח-1958; חוק שכר מינימום, תשמ"ז-1987', src: 'pay',
+      demand: 'לא קיבלתי תשלום על משמרת הניסיון או ההכשרה. לפי החוק משלמים על כל שעת עבודה, גם בתקופת ניסיון.' });
+    else add({ id: 'trial', status: 'ok', title: 'משמרת ניסיון' });
+    // 3. תלוש שכר
+    if (f.slip) add({ id: 'slip', status: 'breach', icon: 'slip', title: 'לא קיבלת תלוש שכר',
+      text: 'המעסיק חייב למסור תלוש שכר בכל חודש.',
+      claim: 'בית הדין רשאי לפסוק פיצוי של עד 5,000 ₪ על כל תלוש שלא נמסר.',
+      law: 'חוק הגנת השכר, תשי"ח-1958', src: 'pay',
+      demand: 'לא קיבלתי תלוש שכר לחודש הזה. אבקש לקבל אותו.' });
+    else add({ id: 'slip', status: 'ok', title: 'תלוש שכר' });
+    // 4. הודעה על תנאי העבודה
+    if (youth && f.notice) add({ id: 'notice', status: 'breach', icon: 'doc', title: 'לא קיבלת הודעה בכתב על תנאי העבודה',
+      text: 'לעובדים מתחת לגיל 18 חובה למסור הודעה בכתב על תנאי העבודה בתוך 7 ימים מתחילת העבודה: מי המעסיק, התפקיד, השכר והשעות.',
+      law: 'חוק הודעה לעובד ולמועמד לעבודה (תנאי עבודה), תשס"ב-2002', src: 'notice',
+      demand: 'לא קיבלתי הודעה בכתב על תנאי העבודה שלי. אבקש לקבל אותה.' });
+    else add({ id: 'notice', status: 'ok', title: 'הודעה על תנאי העבודה' });
+    // 5. מועד התשלום
+    if (f.late) add({ id: 'late', status: 'breach', icon: 'cal', title: 'השכר שולם באיחור',
+      text: 'שכר חודשי משולם בסוף החודש. שכר שלא שולם עד היום התשיעי שאחריו נחשב שכר מולן. כשמדובר בשכר מינימום, איחור בתשלום הוא גם עבירה פלילית.',
+      claim: 'אפשר לתבוע פיצויי הלנת שכר. את התביעה מגישים בתוך 60 יום מהיום שהשכר התקבל.',
+      law: 'חוק הגנת השכר, תשי"ח-1958, סעיפים 9, 10 ו-17', src: 'late',
+      demand: 'השכר שולם אחרי ה-9 בחודש. אבקש שהשכר ישולם במועד שקבוע בחוק.' });
+    else add({ id: 'late', status: 'ok', title: 'מועד התשלום' });
+    // 6. קנסות
+    const fine = f.fine ? num(inp.fineAmt) : 0;
+    if (f.fine) add({ id: 'fine', status: 'breach', icon: 'ban', amount: fine, title: 'הורידו לך כסף כקנס',
+      text: 'אסור להטיל על נוער עובד קנסות או עונשים, ואסור לנכות מהשכר על נזק, על שבירה או על חוסר בקופה, אלא אם הדבר הותר במפורש בהסכם קיבוצי.',
+      claim: fine ? 'אפשר לדרוש בחזרה את הסכום שנוכה: ' + fmt(fine) + ' ₪.' : 'אפשר לדרוש בחזרה את הסכום שנוכה.',
+      law: 'חוק הגנת השכר, תשי"ח-1958', src: 'guide',
+      demand: (fine ? 'נוכו מהשכר שלי ' + fmt(fine) + ' ₪ כקנס.' : 'נוכה מהשכר שלי סכום כקנס.') + ' לפי החוק אסור לנכות קנסות מהשכר, ואבקש להחזיר את הסכום.' });
+    else add({ id: 'fine', status: 'ok', title: 'קנסות וניכויים' });
+    // 7. ביטוח לאומי
+    const ni = youth && f.ni ? num(inp.niAmt) : 0;
+    if (youth && f.ni) add({ id: 'ni', status: 'breach', icon: 'shield', amount: ni, title: 'הורידו לך ביטוח לאומי',
+      text: 'את דמי הביטוח הלאומי של עובדים מתחת לגיל 18 משלם המעסיק, ואסור לו לנכות אותם מהשכר.',
+      claim: ni ? 'אפשר לדרוש בחזרה את הסכום שנוכה: ' + fmt(ni) + ' ₪.' : 'אפשר לדרוש בחזרה את הסכום שנוכה.',
+      law: 'חוק הביטוח הלאומי; כל-זכות: זכותון נוער עובד', src: 'guide',
+      demand: (ni ? 'נוכו מהשכר שלי ' + fmt(ni) + ' ₪ דמי ביטוח לאומי.' : 'נוכו מהשכר שלי דמי ביטוח לאומי.') + ' אצל עובדים מתחת לגיל 18 המעסיק משלם אותם, ואבקש להחזיר את הסכום.' });
+    else add({ id: 'ni', status: 'ok', title: 'ביטוח לאומי' });
+    // 8. נסיעות
+    const tDays = Math.floor(num(inp.travelDays)), tCost = num(inp.travelCost);
+    const travel = f.travel && tDays && tCost ? r2(tDays * Math.min(tCost, TRAVEL_CAP)) : 0;
+    if (f.travel) add({ id: 'travel', status: 'breach', icon: 'bus', estimate: travel, title: 'לא קיבלת החזר נסיעות',
+      text: 'מי שצריך תחבורה ציבורית כדי להגיע לעבודה זכאי להחזר על כל יום עבודה, לפי המחיר הזול של הנסיעה ועד תקרה יומית. ההחזר משולם בנוסף לשכר, ואי אפשר לוותר עליו.',
+      claim: travel ? 'הערכה: ' + tDays + ' ימים × ' + fmt(Math.min(tCost, TRAVEL_CAP)) + ' ₪ = ' + fmt(travel) + ' ₪. אפשר לדרוש החזר עד 7 שנים אחורה.' : 'אפשר לדרוש החזר עד 7 שנים אחורה. מלאו ימים ועלות יומית כדי לקבל הערכה.',
+      law: 'צו הרחבה בדבר השתתפות המעסיק בהוצאות נסיעה לעבודה וממנה', src: 'travel',
+      demand: 'לא קיבלתי החזר נסיעות.' + (tDays ? ' הגעתי לעבודה בתחבורה ציבורית ב-' + tDays + ' ימים' + (travel ? ', ואבקש החזר של ' + fmt(travel) + ' ₪.' : ', ואבקש החזר.') : ' אבקש החזר על ימי העבודה שלי.') });
+    else add({ id: 'travel', status: 'ok', title: 'החזר נסיעות' });
+    // 9. שעות עבודה
+    if (youth && f.hours) add({ id: 'hours', status: 'breach', icon: 'clock', title: 'עבדת יותר מהשעות המותרות',
+      text: 'מותר להעסיק נוער עד 8 שעות ביום ועד 40 שעות בשבוע. במקום שעובדים בו 5 ימים בשבוע, בני 16 עד 18 יכולים לעבוד עד 9 שעות ביום. ביום שלפני יום המנוחה או חג: עד 7 שעות. אסור להעסיק נוער בשעות נוספות.',
+      claim: 'מי שהועסק מעבר למותר זכאי בכל זאת לגמול שעות נוספות על השעות האלה.',
+      law: 'חוק עבודת הנוער, תשי"ג-1953, סעיף 20', src: 'hours',
+      demand: 'עבדתי מעבר לשעות שמותרות לגילי. אבקש שהמשמרות יותאמו לחוק, ושישולם גמול על השעות העודפות.' });
+    else add({ id: 'hours', status: 'ok', title: 'שעות עבודה' });
+    // 10. עבודת לילה
+    if (youth && f.night) add({ id: 'night', status: band === 'u16' ? 'breach' : 'check', icon: 'moon', title: band === 'u16' ? 'עבדת בשעות לילה אסורות' : 'עבודת לילה: צריך לבדוק',
+      text: (band === 'u16' ? 'מתחת לגיל 16 אסור להעסיק בין 20:00 ל-08:00.' : 'בגיל 16 עד 18 אסור להעסיק בין 22:00 ל-06:00.') + ' יש חריגים: היתר מיוחד למקום העבודה, וחופשות לימודים. אם המשמרת מסתיימת אחרי 23:00, המעסיק חייב להסיע אותך הביתה.',
+      claim: 'כדאי לשאול את המעסיק אם יש לו היתר. העסקה בלילה בניגוד לחוק יכולה לזכות בפיצוי.',
+      law: 'חוק עבודת הנוער, תשי"ג-1953, סעיפים 24 ו-25', src: 'night',
+      demand: 'שובצתי למשמרות בשעות לילה שמוגבלות לגילי. אבקש לדעת אם יש היתר לכך, ושהשיבוץ יותאם לחוק.' });
+    else add({ id: 'night', status: 'ok', title: 'עבודת לילה' });
+    // 11. הפסקות
+    if (youth && f.brk) add({ id: 'brk', status: 'breach', icon: 'cup', title: 'לא קיבלת הפסקה',
+      text: 'ביום עבודה של 6 שעות ומעלה מגיעה הפסקה של 45 דקות, מתוכן לפחות חצי שעה רצופה. ההפסקה אינה בתשלום, אלא אם דרשו ממך להישאר במקום העבודה, ואז היא נחשבת זמן עבודה.',
+      law: 'חוק עבודת הנוער, תשי"ג-1953, סעיף 22', src: 'brk',
+      demand: 'במשמרות של 6 שעות ומעלה לא קיבלתי הפסקה של 45 דקות. אבקש לקבל אותה.' });
+    else add({ id: 'brk', status: 'ok', title: 'הפסקות' });
+    // 12. מנוחה שבועית
+    if (youth && f.rest) add({ id: 'rest', status: 'breach', icon: 'sun', title: 'עבדת ביום המנוחה השבועי',
+      text: 'לנוער מגיעה מנוחה שבועית של 36 שעות רצופות, ואסור להעסיק נוער ביום המנוחה השבועי שלו.',
+      law: 'חוק עבודת הנוער, תשי"ג-1953', src: 'hours',
+      demand: 'עבדתי ביום המנוחה השבועי שלי. אבקש שלא לשבץ אותי ביום הזה.' });
+    else add({ id: 'rest', status: 'ok', title: 'מנוחה שבועית' });
+    // מהתלוש: מס הכנסה
+    if (num(inp.incomeTax) > 0) add({ id: 'tax', status: 'check', icon: 'slip', extra: true, title: 'נוכה מס הכנסה: צריך לבדוק',
+      text: 'בתלוש נוכו ' + fmt(num(inp.incomeTax)) + ' ₪ מס הכנסה. לפי כל-זכות, בשנת 2026 אסור לנכות מס הכנסה משכר חודשי נמוך מ-7,621 ₪ לנער או מ-8,485 ₪ לנערה.',
+      claim: 'כדאי לוודא שמילאת טופס 101 אצל המעסיק, ולבקש תיקון או החזר.',
+      law: 'פקודת מס הכנסה; כל-זכות: זכותון נוער עובד', src: 'guide',
+      demand: 'בתלוש נוכה מס הכנסה. אבקש לבדוק את הניכוי ואת טופס 101 שלי.' });
+
+    const breaches = out.filter(x => x.status === 'breach');
+    const checks = out.filter(x => x.status === 'check');
+    const oks = out.filter(x => x.status === 'ok');
+    const certain = r2(shortfall + fine + ni);
+    return { band, youth, month, monthName: monthName(month), hours, paid, rate, nextRate, hoursAfter: hA, due, shortfall, fine, ni, travel, certain, findings: out, breaches, checks, oks };
+  }
+
+  function letter(res, inp, tone) {
+    const items = res.findings.filter(x => x.status !== 'ok' && x.demand);
+    if (!items.length) return 'בבדיקה לא נמצאו הפרות, ולכן אין צורך בהודעה למעסיק.';
+    const who = (inp.employer || '').trim();
+    const cite = x => { const l = String(x.law || '').split(';').map(s => s.trim()).filter(s => s && !/^(כל-זכות|משרד|הנוער)/.test(s)).join('; '); return l ? ' (לפי ' + l + ')' : ''; };
+    const list = items.map((x, i) => (i + 1) + '. ' + x.demand + cite(x)).join('\n');
+    if (tone === 'formal') {
+      return 'לכבוד ' + (who || 'המעסיק') + ',\n\nהנדון: השלמת שכר והסדרת תנאי העסקה, ' + res.monthName + '\n\nבבדיקת השכר והתנאים שלי לחודש ' + res.monthName + ' עלו הנושאים הבאים:\n\n' + list + '\n\n' +
+        (res.certain > 0 ? 'אבקש להשלים את הסכום החסר, ' + fmt(res.certain) + ' ₪, עד מועד תשלום השכר הקרוב, ולהסדיר את יתר הנושאים.' : 'אבקש להסדיר את הנושאים האלה עד מועד תשלום השכר הקרוב.') +
+        '\nיש בידי תיעוד של שעות העבודה ושל התשלומים.\n\nבברכה,';
+    }
+    return 'שלום' + (who ? ' ' + who : '') + ',\n\nעברתי על השכר והתנאים שלי לחודש ' + res.monthName + ', ויש כמה דברים שאשמח שנסדר:\n\n' + list + '\n\n' +
+      (res.certain > 0 ? 'בסך הכול חסרים לי ' + fmt(res.certain) + ' ₪. אשמח שהסכום יושלם בתשלום השכר הקרוב, ושנסגור את שאר הנושאים בשיחה קצרה.' : 'אשמח שנסגור את הנושאים האלה בשיחה קצרה.') +
+      '\n\nתודה,';
+  }
+
+  return { MONTHS, RATES, SRC, CHECKS, TRAVEL_CAP, assess, letter, fmt, monthName, rateFor };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = ML;
+/*ENGINE-END*/
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const G = (window.gsap && !reduced) ? window.gsap : null;
+  const FACTS = ['trial','slip','notice','late','fine','ni','travel','hours','night','brk','rest'];
+  const KEY = 'magia-li:cases:v1';
+  const S = {}; document.querySelectorAll('.screen').forEach(s => S[s.dataset.screen] = s);
+  let cur = 'home', scan = null, last = null, isExample = false, sample = null, aiBusy = false, aboutOnly = false, busy = false;
+  let known = {}, tlog = [], formMode = false, caseStarted = false, talkFrom = 'home', letterFrom = 'verdict', copied = false;
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const icon = name => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'ic'); const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#i-' + name); s.appendChild(u); return s; };
+  const shekel = x => '₪' + ML.fmt(x);
+  const shake = node => { if (!reduced && node.animate) node.animate([{ transform: 'translateX(-9px)' }, { transform: 'translateX(7px)' }, { transform: 'translateX(-4px)' }, { transform: 'none' }], { duration: 360, easing: 'ease-out' }); };
+  const pop = (node, from) => { if (!reduced && node.animate) node.animate([{ transform: from || 'scale(.94)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.34,1.56,.64,1)' }); };
+
+  /* ---------- לוח 12 הזכויות: סימן אחד לכל זכות ---------- */
+  const IDS = ['wage', 'trial', 'slip', 'notice', 'late', 'fine', 'ni', 'travel', 'hours', 'night', 'brk', 'rest'];
+  function makeDial(host, nohand) {
+    const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg');
+    s.setAttribute('viewBox', '0 0 200 200'); s.setAttribute('class', 'dial' + (nohand ? ' nohand' : '')); s.setAttribute('aria-hidden', 'true');
+    const add = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); s.appendChild(e); return e; };
+    add('circle', { cx: 100, cy: 100, r: 97, class: 'bz' }); add('circle', { cx: 100, cy: 100, r: 72, class: 'bz in' });
+    for (let i = 0; i < 60; i++) if (i % 5) add('line', { x1: 100, y1: 9, x2: 100, y2: 13, class: 'tk', transform: 'rotate(' + i * 6 + ' 100 100)' });
+    const mk = []; for (let i = 0; i < 12; i++) mk.push(add('rect', { x: 97, y: 5, width: 6, height: 16, rx: 2.2, class: 'mk', transform: 'rotate(' + i * 30 + ' 100 100)' }));
+    const hand = add('line', { x1: 100, y1: 100, x2: 100, y2: 30, class: 'hand' });
+    add('circle', { cx: 100, cy: 100, r: 44, class: 'hub' }); add('use', { href: '#i-scale', x: 75, y: 75, width: 50, height: 50, class: 'hubic' });
+    host.appendChild(s);
+    return { svg: s, hand, set(i, st) { if (mk[i]) mk[i].setAttribute('class', 'mk' + (st ? ' ' + st : '')); }, reset() { mk.forEach(m => m.setAttribute('class', 'mk')); }, all(st) { mk.forEach(m => m.setAttribute('class', 'mk ' + st)); } };
+  }
+  const heroDial = makeDial($('heroDial')), veilDial = makeDial($('veilDial')), vDial = makeDial($('vDial'), true), talkDial = makeDial($('talkDial'), true);
+  const markOf = (res, id) => { const f = res.findings.find(x => x.id === id); return !f ? 'on' : f.unasked ? '' : f.status === 'ok' ? 'on' : f.status; };
+
+  /* ---------- חודשים ---------- */
+  (function months() {
+    const sel = $('month'), now = new Date(), keep = sel.value;
+    const end = Math.max(now.getFullYear() * 12 + now.getMonth(), 2026 * 12 + 10), start = 2025 * 12 + 3;
+    sel.textContent = '';
+    for (let i = end; i >= start; i--) { const y = Math.floor(i / 12), m = i % 12, o = el('option', null, ML.MONTHS[m] + ' ' + y); o.value = y + '-' + String(m + 1).padStart(2, '0'); sel.appendChild(o); }
+    sel.value = keep;
+  })();
+
+  /* ---------- איילנד ---------- */
+  const island = $('island'), isl = $('isl');
+  let islTimer = 0, islSwap = 0;
+  function islandSet(state, build) {
+    clearTimeout(islTimer); clearTimeout(islSwap);
+    isl.classList.add('swap'); island.dataset.state = state;
+    islSwap = setTimeout(() => { isl.textContent = ''; isl.className = 'isl swap'; build(isl); requestAnimationFrame(() => isl.classList.remove('swap')); }, reduced ? 0 : 130);
+  }
+  const islIdle = () => islandSet('idle', b => { b.appendChild(el('i', 'dot')); b.appendChild(el('span', 'wm', 'מגיע לי')); });
+  const islStep = (label, n) => islandSet('step', b => { b.appendChild(el('span', null, label)); const d = el('span', 'bars'); for (let i = 1; i <= 2; i++) d.appendChild(el('i', i <= n ? 'on' : null)); b.appendChild(d); });
+  let busyText = '', busyCount = '';
+  const islBusy = (text, count) => { busyText = text; busyCount = count || ''; islandSet('busy', b => { b.appendChild(el('i', 'ring')); if (busyCount) b.appendChild(el('b', 'n', busyCount)); b.appendChild(el('span', null, busyText)); }); };
+  const islBusyText = (text, count) => {
+    if (island.dataset.state !== 'busy') return islBusy(text, count);
+    busyText = text; busyCount = count || '';
+    if (isl.classList.contains('swap')) return; // הבנייה שממתינה תקרא את הטקסט העדכני
+    const s = isl.querySelector('span'), c = isl.querySelector('b.n'); if (s) s.textContent = text; if (c) c.textContent = busyCount;
+  };
+  function islResult(res) {
+    const bad = res.breaches.length, money = res.certain;
+    islandSet('result', b => {
+      const c = el('span', 'isl-col');
+      c.appendChild(el('small', null, bad ? bad + ' הפרות' + (res.checks.length ? ', ' + res.checks.length + ' לבדיקה' : '') : 'נבדקו 12 זכויות'));
+      c.appendChild(el('b', money > 0 ? null : 'calm', money > 0 ? shekel(money) : (bad ? 'יש מה לתקן' : 'הכול תקין')));
+      c.appendChild(el('small', null, money > 0 ? 'חסרים לך' : (bad ? 'בלי סכום ודאי' : 'לפי מה שסימנת')));
+      b.appendChild(c);
+    });
+    islTimer = setTimeout(() => islDone(res), reduced ? 1200 : 3400);
+  }
+  function islDone(res) {
+    islandSet('done', b => { const bad = res.breaches.length; b.appendChild(el('i', 'dot ' + (bad ? 'red' : 'green'))); b.appendChild(el('span', null, res.certain > 0 ? shekel(res.certain) + ' חסרים' : (bad ? bad + ' הפרות' : 'הכול תקין'))); });
+  }
+  function islandFor(name) {
+    if (name === 'details') islStep('הפרטים', 1);
+    else if (name === 'events') islStep('מה קרה', 2);
+    else if (name === 'talk') islandSet('step', b => { b.appendChild(el('i', 'dot')); b.appendChild(el('span', null, talkLabel())); });
+    else if (name !== 'home' && last && !aboutOnly) islDone(last);
+    else islIdle();
+  }
+  const islNote = (text, ms) => { islandSet('busy', b => { b.appendChild(el('i', 'dot green')); b.appendChild(el('span', null, text)); }); islTimer = setTimeout(() => islandFor(cur), ms || 1800); };
+  island.addEventListener('click', () => { if (island.dataset.state === 'done' && last && cur !== 'verdict') go('verdict', -1); });
+
+  /* ---------- קריאה וכתיבה של הטופס ---------- */
+  const tone = () => (document.querySelector('input[name=tone]:checked') || {}).value || 'polite';
+  function read() {
+    const facts = {}; FACTS.forEach(k => facts[k] = $('f_' + k).checked);
+    return { band: (document.querySelector('input[name=band]:checked') || {}).value || '16', month: $('month').value, hours: $('hours').value, paid: $('paid').value,
+      bday: $('bday').checked, hoursAfter: $('hoursAfter').value, facts, fineAmt: $('fineAmt').value, niAmt: $('niAmt').value, travelDays: $('travelDays').value, travelCost: $('travelCost').value,
+      employer: $('employer').value, notes: $('notes').value, incomeTax: scan && scan.income_tax ? scan.income_tax : 0, unasked: unaskedIds() };
+  }
+  function fill(v) {
+    const b = $('band_' + (v.band || '16')); if (b) b.checked = true;
+    if ([...$('month').options].some(o => o.value === v.month)) $('month').value = v.month;
+    $('hours').value = v.hours ?? ''; $('paid').value = v.paid ?? '';
+    $('bday').checked = !!v.bday; $('hoursAfter').value = v.hoursAfter ?? '';
+    FACTS.forEach(k => $('f_' + k).checked = !!(v.facts && v.facts[k]));
+    $('fineAmt').value = v.fineAmt ?? ''; $('niAmt').value = v.niAmt ?? ''; $('travelDays').value = v.travelDays ?? ''; $('travelCost').value = v.travelCost ?? '';
+    $('employer').value = v.employer ?? ''; $('notes').value = v.notes ?? '';
+  }
+  const EXAMPLE = { band: '16', month: '2026-11', hours: 42, paid: 1000, facts: { trial: 1, slip: 1, travel: 1, night: 1, brk: 1 }, travelDays: 7, travelCost: 12, employer: 'אולמי הגן' };
+  const blank = () => ({ band: '16', month: $('month').options[1] ? $('month').options[1].value : $('month').value, facts: {} });
+  /* זכות שלא סופר עליה ולא נשאלה לא נחשבת "תקין". היא מסומנת "לא נבדק". */
+  function unaskedIds() {
+    if (formMode) return [];
+    const ageKnown = !!known.age || tlog.some(x => x.id === 'age'), wageKnown = ageKnown && parseFloat($('hours').value) > 0 && $('paid').value.trim() !== '';
+    return IDS.filter(id => id === 'wage' ? !wageKnown : !(known['f_' + id] || tlog.some(x => x.fact === id && x.v !== 'skip')));
+  }
+  function judge(inp) {
+    const res = ML.assess(inp), un = Array.isArray(inp.unasked) ? inp.unasked : [];
+    res.findings.forEach(f => {
+      if (!un.includes(f.id)) return;
+      if (f.id === 'wage') { res.certain = Math.round((res.certain - res.shortfall) * 100) / 100; res.shortfall = 0; res.due = 0; }
+      f.status = 'ok'; f.unasked = true; delete f.demand; f.title = ML.CHECKS[IDS.indexOf(f.id)] || f.title;
+    });
+    res.breaches = res.findings.filter(x => x.status === 'breach'); res.checks = res.findings.filter(x => x.status === 'check');
+    res.oks = res.findings.filter(x => x.status === 'ok' && !x.unasked); res.unasked = res.findings.filter(x => x.unasked);
+    return res;
+  }
+  function knownFrom(un) {
+    un = Array.isArray(un) ? un : []; known = { month: 1 }; tlog = []; formMode = false; caseStarted = true;
+    IDS.forEach(id => { if (un.includes(id)) return; if (id === 'wage') known.age = known.hours = known.paid = 1; else known['f_' + id] = 1; });
+  }
+  function reset(keep) { if (!keep) { $('prompt').value = ''; setAttach(null); } known = {}; tlog = []; formMode = false; caseStarted = false; scan = null; last = null; isExample = false; fill(blank()); $('tone_polite').checked = true; $('letter').value = ''; $('exBadge').hidden = true; $('scanNote').hidden = true; $('detailsErr').hidden = true; }
+
+  /* ---------- מעבר בין מסכים ---------- */
+  const bar = $('bar'), nextBtn = $('nextBtn'), backBtn = $('backBtn');
+  const hasOpen = () => !!(last && last.findings.some(x => x.status !== 'ok'));
+  function setBar() {
+    const show = cur !== 'home';
+    if (G) G.killTweensOf(bar);
+    if (show && bar.hidden) { bar.hidden = false; if (G) G.fromTo(bar, { yPercent: 110 }, { yPercent: 0, duration: .5, ease: 'power3.out', clearProps: 'transform' }); }
+    else if (!show && !bar.hidden) { if (G) G.to(bar, { yPercent: 110, duration: .24, ease: 'power2.in', onComplete() { bar.hidden = true; G.set(bar, { clearProps: 'all' }); } }); else bar.hidden = true; }
+    const ready = cur === 'talk' && talkReady();
+    const t = { details: 'המשך', events: 'לבדוק את התיק', talk: ready && prelim().length ? 'להודעה למעסיק' : 'לחוות הדעת', verdict: hasOpen() ? 'להודעה למעסיק' : 'מה עושים עכשיו', letter: copied ? 'מה עושים עכשיו' : 'להעתיק את ההודעה', next: aboutOnly ? 'חזרה לפתיחה' : 'בדיקה חדשה' }[cur];
+    if (t) nextBtn.textContent = t;
+    backBtn.textContent = cur === 'verdict' ? 'לשנות פרטים' : 'חזרה';
+    backBtn.hidden = cur === 'next' && aboutOnly; nextBtn.hidden = (cur === 'talk' && !ready) || cur === 'stats';
+  }
+  function go(name, dir = 1, instant, after) {
+    if (name === cur || !S[name]) return;
+    if (name === 'stats') loadStats();
+    if (name === 'home') hideShare();
+    const from = S[cur], to = S[name];
+    cur = name; setBar(); if (name !== 'verdict' || instant) islandFor(name);
+    const enter = () => {
+      to.hidden = false; window.scrollTo(0, 0); if (name === 'letter') grow();
+      if (G && !instant) {
+        to.classList.add('entering');
+        G.fromTo(to, { opacity: 0, x: -30 * dir }, { opacity: 1, x: 0, duration: .46, ease: 'power3.out', clearProps: 'opacity,transform' });
+        const kids = to.querySelectorAll('[data-in]');
+        if (kids.length) G.from(kids, { opacity: 0, y: 18, duration: .5, ease: 'power3.out', stagger: .04, delay: .04, clearProps: 'opacity,transform', onComplete() { to.classList.remove('entering'); } });
+        else setTimeout(() => to.classList.remove('entering'), 500);
+      }
+      if (after) after();
+    };
+    if (G && !instant) {
+      G.killTweensOf([from, ...from.querySelectorAll('[data-in]')]);
+      G.to(from, { opacity: 0, x: 30 * dir, duration: .17, ease: 'power2.in', onComplete() { from.hidden = true; from.classList.remove('entering'); G.set([from, ...from.querySelectorAll('[data-in]')], { clearProps: 'all' }); enter(); } });
+    } else { from.hidden = true; enter(); }
+  }
+  function validate() {
+    const h = parseFloat($('hours').value), p = $('paid').value.trim(), err = $('detailsErr'); let bad = null, msg = '';
+    if (!(h > 0)) { bad = $('hours'); msg = 'צריך למלא כמה שעות עבדת.'; }
+    else if (p === '' || !(parseFloat(p) >= 0)) { bad = $('paid'); msg = 'צריך למלא כמה כסף קיבלת. אם לא שילמו בכלל, כותבים 0.'; }
+    if (bad) { err.textContent = msg; err.hidden = false; bad.focus(); if (!reduced && bad.animate) bad.animate([{ transform: 'translateX(-9px)' }, { transform: 'translateX(7px)' }, { transform: 'translateX(-4px)' }, { transform: 'none' }], { duration: 360, easing: 'ease-out' }); return false; }
+    err.hidden = true; return true;
+  }
+  nextBtn.addEventListener('click', () => {
+    if (busy) return;
+    if (cur === 'details') { if (validate()) go('events'); }
+    else if (cur === 'events') { formMode = true; runCheck(); }
+    else if (cur === 'talk') runCheck();
+    else if (cur === 'verdict') { if (hasOpen()) { writeLetter(); letterFrom = 'verdict'; go('letter'); } else go('next'); }
+    else if (cur === 'letter') { if (copied) go('next'); else copyLetter(); }
+    else if (cur === 'next') { aboutOnly = false; reset(); go('home', -1); }
+  });
+  backBtn.addEventListener('click', () => {
+    if (busy) return;
+    if (cur === 'details') go('home', -1);
+    else if (cur === 'talk') talkBack();
+    else if (cur === 'events') go('details', -1);
+    else if (cur === 'verdict') go('details', -1);
+    else if (cur === 'letter') { if (letterFrom === 'talk') { talkFrom = 'home'; go('talk', -1); } else go('verdict', -1); }
+    else if (cur === 'next') go(hasOpen() ? 'letter' : 'verdict', -1);
+    else if (cur === 'stats') go(S[statsFrom] && statsFrom !== 'stats' ? statsFrom : 'home', -1);
+  });
+  $('goManual').addEventListener('click', () => { if (isExample) reset(); isExample = false; $('exBadge').hidden = true; go('details'); });
+  $('goAbout').addEventListener('click', () => { aboutOnly = true; $('savedNote').hidden = true; go('next'); });
+  document.querySelectorAll('.screen[data-screen=details],.screen[data-screen=events]').forEach(s => s.addEventListener('input', e => { if (e.isTrusted && isExample) { isExample = false; $('exBadge').hidden = true; } }));
+  document.querySelectorAll('.stepper button').forEach(b => b.addEventListener('click', () => { const i = $('hours'), v = Math.max(0, (parseFloat(i.value) || 0) + (+b.dataset.step)); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); pop(i, 'translateY(' + (-6 * +b.dataset.step) + 'px)'); }));
+  document.querySelectorAll('.tile input').forEach(i => i.addEventListener('change', () => pop(i.closest('.tile'), i.checked ? 'scale(.93)' : 'scale(.97)')));
+
+  /* ---------- הרצת הבדיקה ---------- */
+  function runCheck() {
+    if (busy) return;
+    const inp = read(), res = judge(inp);
+    const finish = () => {
+      busy = false; nextBtn.disabled = false; render(res, true);
+      if (!formMode && hasOpen()) { writeLetter(); letterFrom = 'talk'; go('letter', 1); offerShare(res, 'letter'); } else { go('verdict', 1, false, () => reveal()); islResult(res); offerShare(res, 'verdict'); }
+      if (!isExample) save(inp, res); $('savedNote').hidden = isExample;
+    };
+    if (!G) return finish();
+    busy = true; nextBtn.disabled = true;
+    const veil = $('veil'); veilDial.reset(); veil.hidden = false; $('veilText').textContent = ML.CHECKS[0];
+    G.killTweensOf(veil); G.fromTo(veil, { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power2.out' });
+    G.fromTo(veilDial.svg, { scale: .8, rotate: -20 }, { scale: 1, rotate: 0, duration: .7, ease: 'back.out(1.6)', transformOrigin: '50% 50%' });
+    G.fromTo(veilDial.hand, { rotation: 0 }, { rotation: 360, duration: 1.56, ease: 'none', svgOrigin: '100 100' });
+    let i = 0; islBusy(ML.CHECKS[0], '1/12'); veilDial.set(0, markOf(res, IDS[0]));
+    const tick = setInterval(() => {
+      i++;
+      if (i >= ML.CHECKS.length) { clearInterval(tick); setTimeout(() => { finish(); G.to(veil, { opacity: 0, duration: .4, ease: 'power2.in', onComplete() { veil.hidden = true; G.set(veil, { clearProps: 'opacity' }); } }); }, 320); }
+      else { veilDial.set(i, markOf(res, IDS[i])); $('veilText').textContent = ML.CHECKS[i]; islBusyText(ML.CHECKS[i], (i + 1) + '/12'); }
+    }, 130);
+  }
+
+  /* ---------- חוות הדעת ---------- */
+  function roll(node, value, animate) {
+    const len = shekel(value).length; node.style.fontSize = len <= 7 ? '' : len === 8 ? 'min(60px,15vw)' : len === 9 ? 'min(52px,13.4vw)' : 'min(44px,11.5vw)';
+    node.textContent = ''; node.appendChild(el('span', 'sr', shekel(value)));
+    const wrap = el('span', 'roll'); wrap.setAttribute('aria-hidden', 'true'); const strips = [];
+    for (const ch of shekel(value)) {
+      if (/\d/.test(ch)) { const d = el('span', 'rd'), st = el('span', 'rs'); for (let k = 0; k < 10; k++) st.appendChild(el('span', null, String(k))); d.appendChild(st); wrap.appendChild(d); strips.push([st, +ch]); }
+      else wrap.appendChild(el('span', 'rc', ch));
+    }
+    node.appendChild(wrap);
+    strips.forEach(([st, d], i) => { if (G && animate) G.fromTo(st, { yPercent: 0 }, { yPercent: -d * 10, duration: 1.2, ease: 'power4.out', delay: .28 + i * .07 }); else st.style.transform = 'translateY(' + (-d * 10) + '%)'; });
+  }
+  function row(label, value, cls) { const r = el('div', 'row' + (cls ? ' ' + cls : '')); r.appendChild(el('span', null, label)); r.appendChild(el('i')); r.appendChild(el('span', 'n', value)); return r; }
+  function render(res, animate) {
+    last = res; IDS.forEach((id, i) => vDial.set(i, markOf(res, id)));
+    const bad = res.breaches.length, amt = $('vAmount');
+    $('vTitle').textContent = 'חוות דעת, ' + res.monthName;
+    if (res.certain > 0) { amt.className = 'amount'; roll(amt, res.certain, animate); $('vNote').textContent = 'חסרים לך לפחות, לפי שכר המינימום ' + (res.youth ? 'לגילך' : 'למבוגרים') + ' והניכויים שסימנת.' + (res.travel ? ' בנוסף, הערכה של ' + ML.fmt(res.travel) + ' ₪ החזר נסיעות.' : ''); }
+    else { amt.className = 'amount calm'; amt.style.fontSize = ''; amt.textContent = bad ? 'יש מה לתקן' : 'הכול תקין'; $('vNote').textContent = bad ? 'לא נמצא סכום ודאי שחסר, אבל נמצאו הפרות של זכויות.' + (res.travel ? ' הערכה להחזר נסיעות: ' + ML.fmt(res.travel) + ' ₪.' : '') : 'לפי מה שהזנת וסימנת, לא נמצאה הפרה. אם משהו מרגיש לא בסדר, אפשר להתייעץ בחינם בשלב הבא.'; }
+    const m = $('meter');
+    if (res.hours > 0 && res.due > 0) {
+      const miss = Math.max(0, res.due - res.paid), got = Math.min(res.paid, res.due);
+      m.hidden = false; $('mGot').style.flex = String(Math.max(got, .0001)) + ' 1 0'; $('mMiss').style.flex = String(miss) + ' 1 0';
+      $('mMiss').hidden = miss <= .5; $('mMissK').hidden = miss <= .5; $('mGotV').textContent = shekel(res.paid); $('mMissV').textContent = shekel(miss);
+      m.setAttribute('aria-label', 'קיבלת ' + ML.fmt(res.paid) + ' שקלים, מתוך ' + ML.fmt(res.due) + ' שמגיעים לפי שכר המינימום');
+    } else m.hidden = true;
+    const tally = $('vTally'); tally.textContent = '';
+    [[bad, 'הפרות'], [res.checks.length, 'לבדיקה'], [res.oks.length, 'תקין']].concat(res.unasked.length ? [[res.unasked.length, 'לא נבדקו']] : []).forEach(([n, t]) => { const p = el('span', 'pill'); p.appendChild(el('span', 'n', String(n))); p.appendChild(document.createTextNode(' ' + t)); tally.appendChild(p); });
+
+    const box = $('findings'); box.textContent = '';
+    const open = res.findings.filter(x => x.status !== 'ok');
+    if (!open.length) box.appendChild(el('p', 'sub', 'לא נמצאו הפרות לפי מה שסימנת.'));
+    open.forEach(x => {
+      const r = el('div', 'frow ' + x.status), b = el('button'); b.type = 'button';
+      const ic = el('span', 'ico'); ic.appendChild(icon(x.icon || 'doc')); b.appendChild(ic);
+      const t = el('span', 't'); t.appendChild(el('b', null, x.title));
+      const mm = el('span', 'm'); mm.appendChild(el('span', 'pill ' + x.status, x.status === 'breach' ? 'הפרה' : 'לבדיקה'));
+      if (x.amount) mm.appendChild(el('span', 'n', shekel(x.amount))); else if (x.estimate) { mm.appendChild(document.createTextNode('הערכה ')); mm.appendChild(el('span', 'n', shekel(x.estimate))); }
+      t.appendChild(mm); b.appendChild(t);
+      const ch = icon('side'); ch.classList.add('chev'); b.appendChild(ch);
+      b.addEventListener('click', () => openSheet(x, b));
+      r.appendChild(b); box.appendChild(r);
+    });
+    const ok = $('okList'); ok.textContent = '';
+    res.oks.forEach(x => { const p = el('span', 'pill ok'), i = icon('check'); i.style.cssText = 'width:14px;height:14px'; p.appendChild(i); p.appendChild(document.createTextNode(x.title)); ok.appendChild(p); });
+    if (res.unasked.length) { ok.appendChild(el('p', 'na-k', res.oks.length ? 'לא נבדקו, כי לא סופר עליהן:' : 'על אלה לא סופר, אז הן לא נבדקו. אפשר להוסיף פרטים אצל היועץ.')); res.unasked.forEach(x => ok.appendChild(el('span', 'pill na', x.title))); }
+    const okH = $('okPanel').querySelector('h3'); if (okH) okH.textContent = res.oks.length ? 'נבדק ותקין' : 'לא נבדקו';
+    $('okPanel').hidden = !(res.oks.length + res.unasked.length);
+
+    const calc = $('slipCalc'); calc.textContent = '';
+    if (res.hoursAfter) { calc.appendChild(row('עד יום ההולדת', (res.hours - res.hoursAfter) + ' × ' + ML.fmt(res.rate))); calc.appendChild(row('מיום ההולדת', res.hoursAfter + ' × ' + ML.fmt(res.nextRate))); }
+    else { calc.appendChild(row('שעות עבודה', String(res.hours))); calc.appendChild(row('שכר מינימום לשעה', shekel(res.rate))); }
+    calc.appendChild(row('מגיע לפי החוק', shekel(res.due))); calc.appendChild(row('קיבלת', shekel(res.paid)));
+    if (res.shortfall > .5) calc.appendChild(row('הפרש שכר', shekel(res.shortfall)));
+    if (res.fine) calc.appendChild(row('קנס שנוכה', shekel(res.fine)));
+    if (res.ni) calc.appendChild(row('ביטוח לאומי שנוכה', shekel(res.ni)));
+    calc.appendChild(row('סך הכול חסר', shekel(res.certain), res.certain > 0 ? 'total' : 'total fine'));
+    if (res.travel) calc.appendChild(row('החזר נסיעות, הערכה', shekel(res.travel)));
+    setBar();
+  }
+  function reveal() {
+    if (!G) return;
+    const scr = S.verdict; scr.classList.add('entering');
+    const tl = G.timeline({ defaults: { ease: 'power3.out' }, onComplete() { scr.classList.remove('entering'); } });
+    tl.from('#verdict', { scale: .9, y: -26, duration: .62, ease: 'back.out(1.5)', clearProps: 'transform' })
+      .from('#mGot', { scaleX: 0, duration: .85, clearProps: 'transform' }, '-=.3')
+      .from('#mMiss', { opacity: 0, duration: .35, clearProps: 'opacity' }, '-=.35')
+      .from('#vDial', { scale: .3, rotate: -120, opacity: 0, duration: .75, ease: 'back.out(1.6)', clearProps: 'transform,opacity' }, '-=.45')
+      .fromTo('#vAmount .rs span, #vAmount .rc', { backgroundPosition: '170% 0' }, { backgroundPosition: '50% 0', duration: 1.5, ease: 'power2.out', clearProps: 'backgroundPosition' }, '-=.6')
+      .from('#vTally .pill', { opacity: 0, y: 8, stagger: .06, duration: .3, clearProps: 'opacity,transform' }, '-=.3')
+      .from(scr.querySelectorAll('.panel'), { opacity: 0, y: 22, stagger: .09, duration: .5, clearProps: 'opacity,transform' }, '-=.4')
+      .from('#findings .frow', { opacity: 0, x: -14, stagger: .05, duration: .35, clearProps: 'opacity,transform' }, '-=.55');
+  }
+
+  /* ---------- גיליון ממצא (הדפוס של Personal OS: המסך נסוג מאחור) ---------- */
+  let sheetFrom = null;
+  function openSheet(x, from) {
+    sheetFrom = from; const b = $('sheetBody'); b.textContent = '';
+    const head = el('div', 'sh-head ' + x.status), ic = el('span', 'ico'); ic.appendChild(icon(x.icon || 'doc')); head.appendChild(ic);
+    head.appendChild(el('span', 'pill ' + x.status, x.status === 'breach' ? 'הפרה' : 'לבדיקה'));
+    if (x.amount) head.appendChild(el('span', 'n', shekel(x.amount)));
+    b.appendChild(head);
+    const h = el('h3', null, x.title); h.id = 'sheetTitle'; b.appendChild(h);
+    b.appendChild(el('p', null, x.text));
+    if (x.claim) b.appendChild(el('p', 'sh-claim', x.claim));
+    const law = el('p', 'sh-law', 'לפי: ' + x.law + '.'); b.appendChild(law);
+    const s = ML.SRC[x.src]; if (s) { const p = el('p', 'sh-law'), a = el('a', null, s.name); a.href = s.url; a.rel = 'noopener'; p.appendChild(document.createTextNode('מקור: ')); p.appendChild(a); if (s.date) p.appendChild(document.createTextNode(', עודכן ' + s.date)); b.appendChild(p); }
+    b.scrollTop = 0;
+    showSheet($('sheet')); setTimeout(() => $('sheetClose').focus({ preventScroll: true }), 60);
+  }
+  function showSheet(node) {
+    const main = document.querySelector('main'); main.style.transformOrigin = '50% ' + Math.round(window.scrollY + innerHeight / 2 - main.offsetTop) + 'px';
+    document.querySelectorAll('.sheet.on').forEach(s => s.classList.remove('on')); node.classList.add('on');
+    document.documentElement.classList.add('sheet-open');
+  }
+  function closeSheet() { if (!document.documentElement.classList.contains('sheet-open')) return; document.querySelectorAll('#sheetBody video').forEach(v => { try { v.pause(); } catch (e) {} }); document.querySelectorAll('.sheet.on').forEach(s => s.classList.remove('on')); document.documentElement.classList.remove('sheet-open'); if (sheetFrom) { try { sheetFrom.focus({ preventScroll: true }); } catch (e) {} } }
+  $('sheetClose').addEventListener('click', closeSheet); $('sheetDim').addEventListener('click', closeSheet); $('advClose').addEventListener('click', closeSheet);
+  $('goFilm').addEventListener('click', () => {
+    sheetFrom = $('goFilm'); const b = $('sheetBody'); b.textContent = '';
+    const h = el('h3', null, 'מגיע לי ב-13 שניות'); h.id = 'sheetTitle'; b.appendChild(h);
+    const v = document.createElement('video'); v.src = 'opener.mp4'; v.poster = 'opener.jpg'; v.controls = true; v.playsInline = true; v.muted = true; v.preload = 'metadata'; v.className = 'film'; v.setAttribute('aria-label', 'סרטון פתיחה קצר, בלי קול'); b.appendChild(v);
+    b.appendChild(el('p', 'film-note', 'סרטון בלי קול. נבנה בקוד ב-HyperFrames, מאותו לוח ומאותם צבעים של האתר. המספרים בו הם דוגמה מומצאת.'));
+    showSheet($('sheet')); const p = v.play(); if (p && p.catch) p.catch(() => {});
+  });
+
+  /* ---------- קריאות לשרת ה-AI ---------- */
+  async function aiFail(r) { let code = 'ai_failed'; try { code = (await r.json()).error || code; } catch (e) {} const err = new Error(code); err.code = code; throw err; }
+  async function aiStream(url, body, onText) {
+    const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok || !r.body) await aiFail(r);
+    const rd = r.body.getReader(), dec = new TextDecoder(); let text = '';
+    for (;;) { const { done, value } = await rd.read(); if (done) break; text += dec.decode(value, { stream: true }); if (onText && text.trim()) onText(text); }
+    return text;
+  }
+  async function aiJSON(url, body) {
+    const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) await aiFail(r);
+    return r.json();
+  }
+  /* מקטין צילום לפני השליחה (עד 1600 פיקסלים, JPEG), כדי שיעבור מהר ובמגבלת הגודל. */
+  function shrinkImage(file) {
+    return new Promise((ok, no) => {
+      const url = URL.createObjectURL(file), im = new Image();
+      im.onload = () => { const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok({ media_type: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.85).split(',')[1] }); };
+      im.onerror = () => { URL.revokeObjectURL(url); no(new Error('bad_image')); };
+      im.src = url;
+    });
+  }
+
+  /* ---------- היועץ: עונה רק מתוך מאגר החוקים המאומת ---------- */
+  const R = ML.RATES[0];
+  const KB = [
+    { k: ['מינימום', 'כמה מגיע', 'לשעה', 'כמה משלמים', 'שכר שלי'], t: 'שכר מינימום לנוער', a: 'מ-1.4.2026 שכר המינימום לשעה הוא ' + ML.fmt(R.u16) + ' ₪ עד גיל 16, ' + ML.fmt(R['16']) + ' ₪ בגיל 16 עד 17, ' + ML.fmt(R['17']) + ' ₪ בגיל 17 עד 18, ו-' + ML.fmt(R['18']) + ' ₪ מגיל 18. אי אפשר לוותר עליו, גם לא בהסכמה. נסיעות ותוספות משולמות בנוסף לו.', law: 'חוק שכר מינימום; תקנות שכר מינימום (נוער עובד וחניכים)', src: 'min' },
+    { k: ['ניסיון', 'התלמדות', 'הכשרה', 'יום הכנה', 'חפיפה'], t: 'משמרת ניסיון', a: 'משלמים על כל שעת עבודה מהשעה הראשונה, גם במשמרת ניסיון, בהתלמדות, בהכשרה ובימי הכנה, ולפחות שכר מינימום. גם אם הסכמת לעבוד בלי תשלום, זה לא משנה את החובה.', law: 'חוק הגנת השכר; חוק שכר מינימום', src: 'pay' },
+    { k: ['תלוש'], t: 'תלוש שכר', a: 'המעסיק חייב למסור תלוש שכר בכל חודש. על תלוש שלא נמסר, בית הדין רשאי לפסוק פיצוי של עד 5,000 ₪.', law: 'חוק הגנת השכר', src: 'pay' },
+    { k: ['חוזה', 'הודעה בכתב', 'תנאי העבודה', 'הודעה לעובד'], t: 'הודעה על תנאי העבודה', a: 'לעובדים מתחת לגיל 18 חובה למסור הודעה בכתב על תנאי העבודה בתוך 7 ימים מתחילת העבודה: מי המעסיק, התפקיד, השכר והשעות.', law: 'חוק הודעה לעובד ולמועמד לעבודה (תנאי עבודה)', src: 'notice' },
+    { k: ['איחור', 'מאחר', 'מתי משלמים', 'לא שילמו', 'לא משלמים', 'הלנ', 'עוד לא קיבלתי'], t: 'מועד תשלום השכר', a: 'שכר חודשי משולם בסוף החודש. שכר שלא שולם עד היום התשיעי שאחריו נחשב שכר מולן, ואפשר לתבוע עליו פיצויי הלנה. תביעה כזו מגישים בתוך 60 יום מהיום שהשכר התקבל. כשמדובר בשכר מינימום, איחור הוא גם עבירה פלילית.', law: 'חוק הגנת השכר, סעיפים 9, 10 ו-17', src: 'late' },
+    { k: ['קנס', 'שברתי', 'שבר', 'נזק', 'קופה', 'להוריד לי', 'הורידו לי', 'ניכוי', 'לנכות'], t: 'קנסות וניכויים', a: 'אסור להטיל על נוער עובד קנסות או עונשים, ואסור לנכות מהשכר על נזק, על שבירה או על חוסר בקופה, אלא אם הדבר הותר במפורש בהסכם קיבוצי. אפשר לדרוש בחזרה סכום שנוכה כך.', law: 'חוק הגנת השכר', src: 'guide' },
+    { k: ['ביטוח לאומי'], t: 'ביטוח לאומי', a: 'את דמי הביטוח הלאומי של עובדים מתחת לגיל 18 משלם המעסיק, ואסור לו לנכות אותם מהשכר.', law: 'כל-זכות: זכותון נוער עובד', src: 'guide' },
+    { k: ['מס הכנסה', 'טופס 101', 'מס'], t: 'מס הכנסה', a: 'לפי כל-זכות, בשנת 2026 אסור לנכות מס הכנסה משכר חודשי נמוך מ-7,621 ₪ לנער או מ-8,485 ₪ לנערה. כדאי לוודא שמילאת טופס 101 אצל המעסיק.', law: 'כל-זכות: זכותון נוער עובד', src: 'guide' },
+    { k: ['נסיעות', 'אוטובוס', 'רב קו', 'רב-קו', 'תחבורה'], t: 'החזר נסיעות', a: 'מי שצריך תחבורה ציבורית כדי להגיע לעבודה זכאי להחזר על כל יום עבודה, לפי המחיר הזול של הנסיעה ועד תקרה יומית. ההחזר משולם בנוסף לשכר, ואפשר לדרוש אותו עד 7 שנים אחורה.', law: 'צו הרחבה בדבר השתתפות המעסיק בהוצאות נסיעה', src: 'travel' },
+    { k: ['כמה שעות', 'שעות נוספות', 'שעות ביום', 'שעות בשבוע', 'משמרת ארוכה', 'משמרת כפולה'], t: 'שעות עבודה', a: 'מותר להעסיק נוער עד 8 שעות ביום ועד 40 שעות בשבוע. במקום שעובדים בו 5 ימים בשבוע, בני 16 עד 18 יכולים לעבוד עד 9 שעות ביום. ביום שלפני יום המנוחה או חג: עד 7 שעות. אסור להעסיק נוער בשעות נוספות, ומי שהועסק מעבר למותר זכאי בכל זאת לגמול עליהן.', law: 'חוק עבודת הנוער, סעיף 20', src: 'hours' },
+    { k: ['לילה', 'עד איזו שעה', 'עד מתי מותר', 'מאוחר', 'חצות', '22:00', '23:00'], t: 'עבודת לילה', a: 'מתחת לגיל 16 אסור להעסיק בין 20:00 ל-08:00. בגיל 16 עד 18 אסור בין 22:00 ל-06:00. יש חריגים: היתר מיוחד למקום העבודה, וחופשות לימודים. אם המשמרת מסתיימת אחרי 23:00, המעסיק חייב להסיע אותך הביתה.', law: 'חוק עבודת הנוער, סעיפים 24 ו-25', src: 'night' },
+    { k: ['הפסקה', 'הפסקות', 'לאכול', 'לנוח'], t: 'הפסקות', a: 'ביום עבודה של 6 שעות ומעלה מגיעה הפסקה של 45 דקות, מתוכן לפחות חצי שעה רצופה. ההפסקה אינה בתשלום, אלא אם דרשו ממך להישאר במקום העבודה, ואז היא נחשבת זמן עבודה.', law: 'חוק עבודת הנוער, סעיף 22', src: 'brk' },
+    { k: ['שבת', 'יום מנוחה', 'מנוחה שבועית', 'יום חופש'], t: 'מנוחה שבועית', a: 'לנוער מגיעה מנוחה שבועית של 36 שעות רצופות, ואסור להעסיק נוער ביום המנוחה השבועי שלו.', law: 'חוק עבודת הנוער', src: 'hours' },
+    { k: ['מאיזה גיל', 'בן 13', 'בת 13', 'בן 14', 'בת 14', 'מותר לעבוד', 'גיל מינימלי'], t: 'מאיזה גיל מותר לעבוד', a: 'בשנת הלימודים מותר לעבוד מגיל 15. בחופשות מותר מגיל 14, ומי שעוד לא בן 15 יכול לעבוד רק בעבודות קלות. לפני שמתחילים צריך אישור מרופא המשפחה.', law: 'חוק עבודת הנוער; כל-זכות: זכותון נוער עובד', src: 'guide' },
+    { k: ['להתלונן', 'תלונה', 'למי פונים', 'למי לפנות', 'מוקד', 'עורך דין', 'לתבוע', 'מה עושים', 'מה לעשות'], t: 'למי פונים', a: 'קודם פונים למעסיק ושומרים תיעוד. אפשר להתייעץ בחינם עם הנוער העובד והלומד: *1121 או 054-4001100. תלונה למשרד העבודה: *2570, או טופס באתר gov.il. אפשר גם להגיש תביעה בבית הדין האזורי לעבודה.', law: 'משרד העבודה; הנוער העובד והלומד', src: 'noal' }
+  ];
+  const NOANS = 'זה לא נמצא בטבלת החוקים שלי, ואני לא רוצה לנחש. אפשר לשאול בחינם את מוקד הנוער העובד והלומד: *1121.';
+  const advHist = [];
+  const SAFE_RE = /הטריד|הטרדה|נגע בי|נוגע בי|מאיים|איים עלי|אלימות|הרביץ|מרביץ|מכה אותי|מפחד ממנו|מפחדת ממנו/;
+  const SAFE_TXT = 'זה לא משהו שצריך להתמודד איתו לבד. חשוב לספר עכשיו למבוגר שסומכים עליו: הורה, מורה או יועצת. אפשר גם להתייעץ בחינם עם מוקד הנוער העובד והלומד, *1121. בסכנה מיידית מתקשרים למשטרה, 100.';
+  function addSrc(m, e) { const s = ML.SRC[e.src], p = el('p', 'src', 'לפי: ' + e.law + '. '); if (s) { const l = el('a', null, s.name); l.href = s.url; l.rel = 'noopener'; p.appendChild(l); } m.appendChild(p); }
+  function localAnswer(q) { let best = null, score = 0; KB.forEach(e => { const s = e.k.reduce((n, k) => n + (q.includes(k) ? k.length : 0), 0); if (s > score) { score = s; best = e; } }); return best; }
+  function caseText() { const res = last || (caseStarted ? judge(read()) : null); if (!res) return 'אין עדיין תיק.'; const open = res.findings.filter(x => x.status !== 'ok'); return 'חודש ' + res.monthName + ', ' + res.hours + ' שעות, התקבלו ' + ML.fmt(res.paid) + ' ₪, מגיע לפי שכר המינימום ' + ML.fmt(res.due) + ' ₪, חסר ודאי ' + ML.fmt(res.certain) + ' ₪. ממצאים: ' + (open.length ? open.map(x => x.title).join('; ') : 'אין') + '.'; }
+  /* תשובה לשאלה בתוך השיחה. quiet: ההודעה היא גם תיאור מקרה, אז עונים רק אם יש תשובה במאגר. */
+  async function answer(q, quiet) {
+    q = String(q || '').trim().slice(0, 500); if (!q) return;
+    const outOfScope = /פיטר|פיטורי|מפוטר|התפטר|חופשה|מחלה|טיפ|תאונ|פנסיה|נפצעתי/.test(q), hit = outOfScope ? null : localAnswer(q);
+    if (quiet && !hit) return;
+    advHist.push({ role: 'user', content: q }); let ans = hit ? hit.a : NOANS, m;
+    if (sample && !outOfScope && !quiet) {
+      busy = true; m = bubble('bot', 'רגע, בודק במאגר'); const p = m.querySelector('p');
+      try { const t = (await aiStream('/api/ask', { q, caseText: caseText(), history: advHist.slice(-7, -1) }, text => { p.textContent = text; })).trim(); if (t) ans = t; } catch (e) {}
+      p.textContent = ans; busy = false;
+    } else m = bubble('bot', ans);
+    if (hit) addSrc(m, hit);
+    advHist.push({ role: 'assistant', content: ans });
+  }
+  $('askCase').addEventListener('click', () => {
+    talkFrom = 'verdict';
+    go('talk', -1, false, () => {
+      if (!thread.children.length) bubble('bot', 'אפשר לשאול אותי על התיק או על זכויות בעבודה. אני עונה רק לפי טבלת החוקים של הכלי, ואני לא עורך דין.');
+      renderReply(); const t = $('replyText'); if (t) setTimeout(() => { try { t.focus({ preventScroll: true }); } catch (e) {} }, 350);
+    });
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+  /* ---------- המכתב ---------- */
+  function stampIn() { const st = $('stamp'); st.hidden = !hasOpen(); if (G && hasOpen()) G.fromTo(st, { scale: 1.9, rotate: -32, opacity: 0 }, { scale: 1, rotate: -12, opacity: .94, duration: .5, ease: 'back.out(2)', delay: .25 }); }
+  function grow() { const t = $('letter'); t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+  function writeLetter() {
+    if (!last) return; $('letter').value = ML.letter(last, read(), tone()); if (cur === 'letter') grow(); stampIn(); copied = false; if (cur === 'letter') setBar();
+    const s = $('letterSum'), n = last.breaches.length, c = last.checks.length; s.textContent = '';
+    s.appendChild(el('span', 'lsum-t', (n === 1 ? 'הפרה אחת' : n + ' הפרות') + (c ? ', ועוד ' + c + ' לבדיקה' : '') + (last.certain > 0 ? '. חסרים לך לפחות ' + shekel(last.certain) : '')));
+    s.appendChild(el('span', 'lsum-a', 'לחוות הדעת המלאה'));
+  }
+  $('letterSum').addEventListener('click', () => { if (last) go('verdict', 1, false, () => reveal()); });
+  $('letter').addEventListener('input', grow);
+  document.querySelectorAll('input[name=tone]').forEach(r => r.addEventListener('change', writeLetter));
+  $('employer').addEventListener('change', () => { if (last && !aiBusy) writeLetter(); });
+  async function copyLetter() {
+    const t = $('letter');
+    try { await navigator.clipboard.writeText(t.value); islNote('ההודעה הועתקה'); pop($('copyBtn')); }
+    catch (e) { t.focus(); t.select(); islNote('הטקסט מסומן, אפשר להעתיק', 2600); }
+    copied = true; if (cur === 'letter') setBar();
+  }
+  $('copyBtn').addEventListener('click', copyLetter);
+
+  /* ---------- תיקים שמורים (רק במכשיר) ---------- */
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { return []; } }
+  function store(list) { try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 20))); return true; } catch (e) { return false; } }
+  function save(inp, res) { const list = load(); list.unshift({ id: Date.now().toString(36), ts: Date.now(), inp, certain: res.certain, bad: res.breaches.length, monthName: res.monthName }); if (store(list)) cases(); }
+  function cases() {
+    const list = load(), box = $('cases'); box.textContent = ''; $('homeCases').hidden = !list.length;
+    list.forEach(c => {
+      const r = el('div', 'case'), m = el('div', 'meta'), d = new Date(c.ts);
+      m.appendChild(el('b', null, (c.monthName || '') + (c.inp && c.inp.employer ? ', ' + c.inp.employer : '')));
+      m.appendChild(el('span', null, (c.certain > 0 ? 'חסרים ' + ML.fmt(c.certain) + ' ₪' : 'בלי סכום חסר') + ', ' + (c.bad || 0) + ' הפרות, נבדק ב-' + d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear()));
+      r.appendChild(m);
+      const o = el('button', 'btn sm', 'לפתוח'); o.type = 'button';
+      o.addEventListener('click', () => { scan = null; isExample = false; $('exBadge').hidden = true; fill(c.inp); knownFrom(c.inp.unasked); const res = judge(read()); render(res, true); $('savedNote').hidden = true; go('verdict', 1, false, () => reveal()); islResult(res); });
+      const x = el('button', 'btn sm', 'למחוק'); x.type = 'button'; x.addEventListener('click', () => { store(load().filter(k => k.id !== c.id)); cases(); });
+      r.appendChild(o); r.appendChild(x); box.appendChild(r);
+    });
+  }
+
+  /* ---------- נתונים מהשטח: דיווח אנונימי מרצון וסטטיסטיקה לפי ענף ועיר ---------- */
+  const SECTORS = [['food', 'מסעדה, פיצרייה או בית קפה'], ['fast', 'מזון מהיר'], ['events', 'אולם אירועים או קייטרינג'], ['retail', 'חנות או קניון'], ['super', 'סופרמרקט'], ['delivery', 'שליחויות ומשלוחים'], ['camp', 'קייטנה, חוג או הדרכה'], ['leisure', 'בילוי ופנאי'], ['baby', 'בייביסיטר'], ['farm', 'חקלאות'], ['office', 'משרד או מוקד טלפוני'], ['other', 'ענף אחר']];
+  const CITIES = ['ירושלים', 'תל אביב-יפו', 'חיפה', 'ראשון לציון', 'פתח תקווה', 'אשדוד', 'נתניה', 'באר שבע', 'חולון', 'בני ברק', 'רמת גן', 'אשקלון', 'רחובות', 'בת ים', 'בית שמש', 'כפר סבא', 'הרצליה', 'חדרה', 'מודיעין', 'לוד', 'נצרת', 'רמלה', 'רעננה', 'ראש העין', 'הוד השרון', 'קריית גת', 'עפולה', 'נהריה', 'אילת', 'טבריה', 'קריית שמונה', 'יישוב אחר'];
+  const SECT = Object.fromEntries(SECTORS);
+  const RIGHT_LABEL = { wage: 'שכר מינימום', trial: 'משמרת ניסיון', slip: 'תלוש שכר', notice: 'הודעה על תנאי העבודה', late: 'מועד התשלום', fine: 'קנסות מהשכר', ni: 'ביטוח לאומי', travel: 'החזר נסיעות', hours: 'שעות עבודה', night: 'עבודת לילה', brk: 'הפסקות', rest: 'מנוחה שבועית' };
+  const RIGHT_BAD = { wage: 'שולם פחות משכר המינימום', trial: 'משמרת הניסיון לא שולמה', slip: 'לא ניתן תלוש שכר', notice: 'לא ניתנה הודעה בכתב על תנאי העבודה', late: 'השכר שולם באיחור', fine: 'הורידו קנס מהשכר', ni: 'ירד ביטוח לאומי מהשכר', travel: 'לא שולם החזר נסיעות', hours: 'עבדו יותר מהשעות המותרות', night: 'עבדו בשעות לילה אסורות', brk: 'לא ניתנה הפסקה', rest: 'עבדו ביום המנוחה' };
+  const YOUTH_ONLY = ['notice', 'ni', 'hours', 'night', 'brk', 'rest'];
+  const MIN_PEOPLE = 3;
+  const sharePanel = $('sharePanel');
+  let pendingShare = null, shareBusy = false, statsFrom = 'home', statsMode = 'real', statsBy = 's', statsState = 'idle', statsUnsub = null, realRecs = [], dbP = null;
+
+  SECTORS.forEach(([k, v]) => { const o = el('option', null, v); o.value = k; $('shSector').appendChild(o); });
+  CITIES.forEach(c => { const o = el('option', null, c); o.value = c; $('shCity').appendChild(o); });
+
+  function getDb() {
+    if (!dbP) dbP = (async () => {
+      try {
+        if (!window.claude || !window.claude.use) return null;
+        const [d, u] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+        return d ? { db: d, user: u } : null;
+      } catch (e) { return null; }
+    })();
+    return dbP;
+  }
+  /* מה נשלח: רק ענף, עיר, חודש, ואילו זכויות נבדקו ובאילו נמצאה הפרה. */
+  function recordFrom(res) {
+    const rel = f => IDS.includes(f.id) && !f.unasked && f.status !== 'check' && (res.youth || !YOUTH_ONLY.includes(f.id));
+    const chk = res.findings.filter(rel).map(f => f.id);
+    const bad = res.findings.filter(f => rel(f) && f.status === 'breach').map(f => f.id);
+    return { ym: /^\d{4}-\d{2}$/.test(res.month) ? res.month : '', chk, bad };
+  }
+  function hideShare() { pendingShare = null; sharePanel.hidden = true; }
+  function sharePreview() {
+    const p = $('shPreview'); p.textContent = ''; if (!pendingShare) return;
+    const r = pendingShare.rec, s = $('shSector').value, c = $('shCity').value;
+    p.appendChild(el('b', null, 'זה מה שיישלח, וזה הכול'));
+    p.appendChild(el('span', null, 'ענף: ' + (SECT[s] || 'עוד לא נבחר') + ' · עיר: ' + (c || 'עוד לא נבחרה') + ' · חודש: ' + (r.ym ? ML.monthName(r.ym) : 'לא ידוע') + ' · זכויות שנבדקו: ' + r.chk.length + ' · נמצאה בעיה ב: ' + (r.bad.length ? r.bad.map(id => RIGHT_LABEL[id]).join(', ') : 'אף אחת')));
+    $('shSend').disabled = shareBusy || !(s && c && $('shConsent').checked);
+  }
+  function offerShare(res, screen) {
+    if (isExample || !res) { hideShare(); return; }
+    const rec = recordFrom(res);
+    if (!rec.chk.length) { hideShare(); return; }
+    pendingShare = { rec, cid: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
+    $('shConsent').checked = false; $('shareForm').hidden = false; $('shareDone').hidden = true; $('shStatus').textContent = ''; $('shStatus').className = 'share-status';
+    if (screen === 'verdict') S.verdict.insertBefore(sharePanel, $('okPanel')); else S[screen].appendChild(sharePanel);
+    sharePanel.hidden = false; sharePreview();
+    getDb().then(ctx => { if (!pendingShare) return; if (!ctx) return shareMsg('בתצוגה הזו אי אפשר לשלוח דיווחים. הבדיקה שלך לא נפגעה.', true);
+      Promise.resolve(ctx.user && ctx.user.can ? ctx.user.can('data.write') : null).then(ok => { if (ok === false) shareMsg('לחשבון הזה אין הרשאה לשלוח דיווחים לדף הזה.', true); }).catch(() => {}); });
+  }
+  function shareMsg(t, warn) { const s = $('shStatus'); s.textContent = t; s.className = 'share-status' + (warn ? ' warn' : ''); }
+  ['shSector', 'shCity', 'shConsent'].forEach(id => $(id).addEventListener('change', sharePreview));
+  $('shSend').addEventListener('click', async () => {
+    if (!pendingShare || shareBusy) return;
+    const s = $('shSector').value, c = $('shCity').value;
+    if (!SECT[s] || !CITIES.includes(c) || !$('shConsent').checked) return;
+    shareBusy = true; sharePreview(); shareMsg('שולח…');
+    const rec = Object.assign({ s, c, cid: pendingShare.cid }, pendingShare.rec);
+    try {
+      const ctx = await getDb();
+      if (!ctx) throw { code: 'none' };
+      const id = ctx.user && ctx.user.id ? await ctx.user.id() : null;
+      if (!id) throw { code: 'noid' };
+      const ref = ctx.db.doc('reports/' + id);
+      let snap = await ref.get();
+      if (snap.metadata && snap.metadata.fromCache) snap = await ref.get();
+      const prev = snap.exists && Array.isArray((snap.data() || {}).items) ? snap.data().items : [];
+      const items = [rec].concat(prev.filter(x => x && x.cid !== rec.cid)).slice(0, 8);
+      await ref.set({ items });
+      $('shareForm').hidden = true; $('shareDone').hidden = false; shareMsg('');
+    } catch (e) {
+      const code = e && e.code;
+      shareMsg(code === 'none' ? 'בתצוגה הזו אי אפשר לשלוח דיווחים. הבדיקה שלך לא נפגעה.'
+        : code === 'noid' ? 'צריך להיות מחובר לחשבון Claude כדי לשלוח דיווח.'
+        : code === 'invalid_argument' ? 'לחשבון הזה אין הרשאה לשלוח דיווחים לדף הזה.'
+        : code === 'quota_exceeded' ? 'המאגר מלא כרגע, והדיווח לא נשמר.'
+        : 'השליחה לא הצליחה. אפשר לנסות שוב.', true);
+    }
+    shareBusy = false; sharePreview();
+  });
+  $('shView').addEventListener('click', () => openStats());
+  $('goStats').addEventListener('click', () => openStats());
+
+  /* נתוני דוגמה: מומצאים, נוצרים כאן בקוד ולא נשמרים במאגר. */
+  const DEMO = (() => {
+    let seed = 20261217; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+    const rate = { food: { travel: .58, slip: .41, brk: .37, wage: .22, trial: .30, night: .18 }, fast: { brk: .44, hours: .21, slip: .26, wage: .14, night: .25 }, events: { wage: .39, slip: .52, travel: .47, night: .41, trial: .25 }, retail: { slip: .19, notice: .48, wage: .12, travel: .21 }, super: { notice: .34, hours: .18, brk: .22, fine: .09 }, delivery: { wage: .33, fine: .27, slip: .31, rest: .2 }, camp: { notice: .42, travel: .24, trial: .2 }, leisure: { night: .3, brk: .26, slip: .2 } };
+    const cityW = ['ירושלים', 'תל אביב-יפו', 'חיפה', 'ראשון לציון', 'באר שבע', 'פתח תקווה', 'אשדוד', 'נתניה', 'חולון', 'רמת גן', 'מודיעין', 'קריית שמונה'];
+    const out = [], keys = Object.keys(rate);
+    for (let i = 0; i < 180; i++) {
+      const s = keys[Math.floor(rnd() * rnd() * keys.length * 1.6) % keys.length], c = cityW[Math.floor(rnd() * rnd() * cityW.length * 1.4) % cityW.length];
+      const chk = IDS.filter(() => rnd() > .25), bad = chk.filter(id => rnd() < ((rate[s][id] || .06) * (c === 'קריית שמונה' ? 1.25 : 1)));
+      out.push({ p: 'demo' + i, s, c, ym: '2026-' + String(6 + Math.floor(rnd() * 6)).padStart(2, '0'), chk, bad });
+    }
+    return out;
+  })();
+
+  function cleanRecs(docs) {
+    const out = [];
+    docs.forEach(d => { const items = d.items; if (!Array.isArray(items)) return; items.slice(0, 8).forEach(x => {
+      if (!x || !SECT[x.s] || !CITIES.includes(x.c) || !Array.isArray(x.chk) || !Array.isArray(x.bad)) return;
+      const chk = x.chk.filter(id => IDS.includes(id)), bad = x.bad.filter(id => chk.includes(id));
+      out.push({ p: d.p, s: x.s, c: x.c, chk, bad });
+    }); });
+    return out;
+  }
+  function group(recs, by) {
+    const m = new Map();
+    recs.forEach(r => { const k = by === 's' ? r.s : r.c; if (!m.has(k)) m.set(k, { key: k, people: new Set(), n: 0, chk: {}, bad: {} }); const g = m.get(k); g.people.add(r.p); g.n++; r.chk.forEach(id => g.chk[id] = (g.chk[id] || 0) + 1); r.bad.forEach(id => g.bad[id] = (g.bad[id] || 0) + 1); });
+    return [...m.values()];
+  }
+  function total(recs) { const g = group(recs.map(r => Object.assign({}, r, { s: 'all' })), 's'); return g[0] || null; }
+  const rows = g => IDS.filter(id => (g.chk[id] || 0) >= MIN_PEOPLE).map(id => ({ id, n: g.chk[id], b: g.bad[id] || 0, p: Math.round(100 * (g.bad[id] || 0) / g.chk[id]) })).sort((a, b) => b.p - a.p || b.n - a.n);
+  const gname = (by, k) => by === 's' ? SECT[k] || k : k;
+
+  function statCard(title, meta, g, limit, demo) {
+    const card = el('div', 'panel st-card'), h = el('div', 'st-h');
+    h.appendChild(el('h3', null, title)); h.appendChild(el('span', null, meta)); card.appendChild(h);
+    if (demo) { const t = el('span', 'pill check', 'דוגמה'); t.style.alignSelf = 'flex-start'; card.appendChild(t); }
+    const list = rows(g).slice(0, limit || 5);
+    if (!list.length) card.appendChild(el('p', 'hint', 'אין עדיין זכות שנבדקה אצל 3 אנשים לפחות.'));
+    list.forEach(r => {
+      const row = el('div', 'st-row'); row.appendChild(el('span', 'lab', RIGHT_BAD[r.id])); row.appendChild(el('span', 'pct', r.p + '%'));
+      const trk = el('div', 'trk'), bar = el('i'); bar.style.width = Math.max(r.p, 1) + '%'; trk.appendChild(bar); row.appendChild(trk);
+      row.appendChild(el('small', null, r.b + ' מתוך ' + r.n + ' דיווחים שבהם זה נבדק')); card.appendChild(row);
+    });
+    return card;
+  }
+  function renderStats() {
+    const body = $('stBody'); if (!body) return; body.textContent = '';
+    const demo = statsMode === 'demo'; $('stDemo').hidden = !demo;
+    const recs = demo ? DEMO : realRecs;
+    const all = total(recs);
+    if (!demo && (statsState === 'loading' || statsState === 'idle') && !recs.length) { body.appendChild(el('p', 'hint', 'טוען את הדיווחים…')); return; }
+    if (!demo && !all && ['none', 'error', 'slow'].includes(statsState)) {
+      const e = el('div', 'panel st-empty'); e.appendChild(el('p', null, statsState === 'slow' ? 'לא מצליח להגיע לדיווחים כרגע. אפשר לנסות שוב מאוחר יותר.' : 'בתצוגה הזו אין גישה לדיווחים המשותפים.'));
+      const b = el('button', 'btn', 'לראות נתוני דוגמה'); b.type = 'button'; b.addEventListener('click', () => { $('stMode_demo').checked = true; statsMode = 'demo'; renderStats(); }); e.appendChild(b); body.appendChild(e); return;
+    }
+    if (!all || all.people.size < MIN_PEOPLE) {
+      const e = el('div', 'panel st-empty'), n = all ? all.people.size : 0;
+      e.appendChild(el('p', null, n ? 'עד עכשיו שלחו דיווח ' + n + ' אנשים. הנתונים יוצגו כשיהיו לפחות 3 אנשים שונים, כדי שאי אפשר יהיה לזהות אף אחד.' : 'עוד אין דיווחים. הנתונים יוצגו כשיהיו לפחות 3 אנשים שונים, כדי שאי אפשר יהיה לזהות אף אחד.'));
+      const b = el('button', 'btn', 'לראות נתוני דוגמה'); b.type = 'button'; b.addEventListener('click', () => { $('stMode_demo').checked = true; statsMode = 'demo'; renderStats(); }); e.appendChild(b); body.appendChild(e); return;
+    }
+    const gs = group(recs, statsBy), shown = gs.filter(g => g.people.size >= MIN_PEOPLE).sort((a, b) => b.n - a.n), hidden = gs.length - shown.length;
+    // משפט הפתיחה: הפער הגדול ביותר בקבוצה שמוצגת
+    let best = null;
+    group(recs, 's').concat(group(recs, 'c').map(g => Object.assign(g, { city: true }))).filter(g => g.people.size >= MIN_PEOPLE).forEach(g => rows(g).forEach(r => { if (r.n >= 8 && (!best || r.p > best.r.p || (r.p === best.r.p && r.n > best.r.n))) best = { g, r }; }));
+    if (best) {
+      const hl = el('div', 'panel headline');
+      if (demo) { const t = el('span', 'pill check', 'דוגמה'); t.style.alignSelf = 'flex-start'; hl.appendChild(t); }
+      const big = el('p', 'big'); big.appendChild(document.createTextNode('ב-')); big.appendChild(el('span', 'n', best.r.p + '%')); big.appendChild(document.createTextNode(' מהדיווחים ' + (best.g.city ? 'מ' + best.g.key : 'מהענף ' + SECT[best.g.key]) + ', ' + RIGHT_BAD[best.r.id] + '.'));
+      hl.appendChild(big); hl.appendChild(el('small', null, best.r.b + ' מתוך ' + best.r.n + ' דיווחים. לפי מה שבני נוער דיווחו, לא הפרות שאושרו.')); body.appendChild(hl);
+    }
+    body.appendChild(statCard('כל הדיווחים', all.n + ' דיווחים מ-' + all.people.size + ' אנשים', all, 5, demo));
+    const seg = el('div', 'seg two'); seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', 'לפי מה לפצל');
+    [['s', 'לפי ענף'], ['c', 'לפי עיר']].forEach(([v, t]) => { const i = el('input'); i.type = 'radio'; i.name = 'stBy'; i.id = 'stBy_' + v; i.value = v; i.checked = statsBy === v; i.addEventListener('change', () => { statsBy = v; renderStats(); }); const l = el('label', null, t); l.htmlFor = i.id; seg.appendChild(i); seg.appendChild(l); });
+    body.appendChild(seg);
+    shown.forEach(g => body.appendChild(statCard(gname(statsBy, g.key), g.n + ' דיווחים', g, 4, demo)));
+    if (!shown.length) body.appendChild(el('p', 'hint', 'אין עדיין ' + (statsBy === 's' ? 'ענף' : 'עיר') + ' עם דיווחים מ-3 אנשים שונים.'));
+    if (hidden > 0) body.appendChild(el('p', 'hint', (hidden === 1 ? (statsBy === 's' ? 'ענף אחד נוסף' : 'עיר אחת נוספת') + ' עם פחות מ-3 אנשים לא ' + (statsBy === 's' ? 'מוצג' : 'מוצגת') : 'עוד ' + hidden + ' ' + (statsBy === 's' ? 'ענפים' : 'ערים') + ' עם פחות מ-3 אנשים לא מוצגים') + ', כדי שאי אפשר יהיה לזהות מי דיווח.'));
+    if (statsState === 'slow' && !demo) body.appendChild(el('p', 'hint', 'ייתכן שהנתונים לא מעודכנים.'));
+  }
+  async function loadStats() {
+    renderStats();
+    if (statsUnsub || statsState === 'loading') return;
+    statsState = 'loading'; renderStats();
+    const timer = setTimeout(() => { if (statsState === 'loading') { statsState = 'slow'; renderStats(); } }, 10000);
+    const ctx = await getDb();
+    if (!ctx) { clearTimeout(timer); statsState = 'none'; renderStats(); return; }
+    try {
+      statsUnsub = ctx.db.collection('reports').onSnapshot(snap => {
+        realRecs = cleanRecs(snap.docs.filter(d => d.exists).map(d => ({ p: d.id, items: (d.data() || {}).items })));
+        if (!snap.metadata.fromCache) { clearTimeout(timer); statsState = 'ok'; } else if (statsState === 'loading') statsState = 'cache';
+        renderStats();
+      }, () => { clearTimeout(timer); statsState = 'error'; statsUnsub = null; renderStats(); });
+    } catch (e) { clearTimeout(timer); statsState = 'error'; renderStats(); }
+  }
+  function openStats() { if (cur !== 'stats') statsFrom = cur; go('stats'); }
+  document.querySelectorAll('input[name=stMode]').forEach(i => i.addEventListener('change', () => { statsMode = i.value; renderStats(); }));
+  let delArmed = false;
+  $('stDelete').addEventListener('click', async () => {
+    const st = $('stDelStatus');
+    if (!delArmed) { delArmed = true; $('stDelete').textContent = 'ללחוץ שוב כדי למחוק'; return; }
+    delArmed = false; $('stDelete').textContent = 'למחוק את הדיווחים שלי'; st.className = 'share-status'; st.textContent = 'מוחק…';
+    try {
+      const ctx = await getDb(); const id = ctx && ctx.user && ctx.user.id ? await ctx.user.id() : null;
+      if (!ctx || !id) { st.textContent = 'בתצוגה הזו אי אפשר למחוק דיווחים.'; st.className = 'share-status warn'; return; }
+      await ctx.db.doc('reports/' + id).delete(); st.textContent = 'הדיווחים שלך נמחקו.';
+    } catch (e) { st.textContent = 'המחיקה לא הצליחה. אפשר לנסות שוב.'; st.className = 'share-status warn'; }
+  });
+
+  /* ---------- מקורות ---------- */
+  (function sources() { const ul = $('sources'); Object.values(ML.SRC).forEach(s => { const li = el('li'), a = el('a', null, s.name); a.href = s.url; a.rel = 'noopener'; li.appendChild(a); if (s.date) li.appendChild(document.createTextNode(', עודכן ' + s.date)); ul.appendChild(li); }); })();
+
+  /* ---------- AI: ניסוח מכתב וקריאת תלוש ---------- */
+  function aiState() {
+    $('aiBtn').disabled = !sample || aiBusy;
+    $('aiHint').textContent = sample ? 'ה-AI מנסח רק מהממצאים של הבדיקה, משם המעסיק ומההערה שכתבת. הוא לא מוסיף חוקים או סכומים.' : 'ניסוח ב-AI לא זמין בתצוגה הזו, ולכן המכתב נכתב מתבנית קבועה. אפשר לערוך אותו ביד.';
+  }
+  const aiError = e => (e && e.code === 'rate_limited') ? 'הגעת למגבלת השימוש ב-AI כרגע. אפשר לנסות שוב מאוחר יותר.' : (e && e.code === 'not_granted') ? 'לא ניתנה הרשאה ל-AI.' : 'ה-AI לא הצליח הפעם. המכתב מהתבנית נשאר.';
+  /* ה-AI רץ דרך השרת של האתר (/api/...). המפתח נשמר רק בשרת. */
+  (async () => { try { const r = await fetch('/api/ai-status', { cache: 'no-store' }); sample = r.ok && (await r.json()).ready ? true : null; } catch (e) { sample = null; } aiState(); })();
+
+  $('aiBtn').addEventListener('click', async () => {
+    if (!sample || aiBusy || !last) return;
+    const inp = read(), items = last.findings.filter(x => x.status !== 'ok' && x.demand);
+    if (!items.length) { islNote('אין ממצאים לנסח'); return; }
+    aiBusy = true; aiState(); islBusy('AI מנסח את המכתב');
+    const fallback = $('letter').value;
+    const body = { tone: tone(), month: last.monthName, items: items.map(x => ({ demand: x.demand, law: x.law })), certain: last.certain > 0 ? ML.fmt(last.certain) : '', employer: inp.employer.trim(), notes: inp.notes.trim() };
+    try {
+      const out = await aiStream('/api/letter', body, text => { $('letter').value = text; grow(); });
+      if (out.trim()) $('letter').value = out.trim(); else throw new Error('empty');
+      grow();
+      stampIn(); islNote('המכתב מוכן');
+    } catch (e) { $('letter').value = fallback; $('aiHint').textContent = aiError(e); islandFor(cur); }
+    aiBusy = false; $('aiBtn').disabled = !sample;
+  });
+
+  /* ---------- הקומפוזר: טקסט חופשי ותמונה ---------- */
+  let pendingFile = null, pendingUrl = '', typeTimer = 0;
+  const composerHint = (text, warn) => { const h = $('scanHint'); h.textContent = text; h.className = warn ? 'hint warn' : 'hint'; };
+  function setAttach(file) {
+    if (pendingUrl) { try { URL.revokeObjectURL(pendingUrl); } catch (e) {} pendingUrl = ''; }
+    pendingFile = file || null; const box = $('attach'); box.textContent = ''; box.hidden = !file;
+    if (!file) return;
+    try { pendingUrl = URL.createObjectURL(file); const im = el('img'); im.alt = ''; im.src = pendingUrl; box.appendChild(im); } catch (e) {}
+    box.appendChild(el('span', null, 'תלוש מצורף'));
+    const x = el('button', 'btn sm', 'להסיר'); x.type = 'button'; x.addEventListener('click', () => setAttach(null)); box.appendChild(x);
+    pop(box, 'scale(.96)');
+  }
+  $('slipFile').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+    setAttach(f);
+    composerHint(sample ? 'התלוש מצורף. אפשר להוסיף כמה מילים, ואז ללחוץ "לשלוח".' : 'התלוש מצורף, אבל קריאת תמונות ב-AI לא זמינה בתצוגה הזו. כתבו במילים מה קרה, או מלאו טופס.', !sample);
+  });
+  /* קריאה בלי AI. בכל זכות: true = נאמר שיש בעיה, false = נאמר במפורש שאין, בלי ערך = לא נאמר. miss = מה שנשאל, כשזו תשובה. */
+  function parseLocal(text, miss) {
+    const t = ' ' + text.replace(/[״”“]/g, '"').replace(/\s+/g, ' ') + ' ', r = {};
+    const numOf = s => parseFloat(String(s).replace(/,/g, ''));
+    const asked = id => !miss || miss.some(q => q.id === id);
+    let m = t.match(/(?:בן|בת|גיל)\s*(\d{2})(?!\d)/); if (m && asked('age')) r.age = +m[1];
+    const hs = [...t.matchAll(/(\d+(?:\.\d+)?)\s*שעות(?!\s*(?:ביום|בשבוע|ומעלה|נוספות))/g)].map(x => parseFloat(x[1])); if (hs.length && asked('hours')) r.hours = Math.max(...hs);
+    m = t.match(/(?:קיבלתי|שילמו לי|שילמו|הרווחתי|יצא לי|נכנסו לי|נכנס לי)(?:\s+רק)?\s*(\d[\d,]*(?:\.\d+)?)(?!\s*(?:שעות|ימים))/);
+    if (!m) { m = t.match(/(\d[\d,]*(?:\.\d+)?)\s*(?:₪|ש"ח|שקלים|שקל|שח)(?!\s*(?:ליום|קנס|של קנס|לנסיעה|הלוך))/); if (m && /הורידו|ניכו|קנס|נסיעה|החזר|עולה/.test(t.slice(Math.max(0, m.index - 18), m.index))) m = null; }
+    if (m && asked('paid')) r.paid = numOf(m[1]);
+    const now = new Date();
+    ML.MONTHS.forEach((name, i) => { if (!r.month && new RegExp('(?:^|[\\s,.ב])' + name + '(?:[\\s,.]|$)').test(t)) { let y = now.getFullYear(); if (i > now.getMonth()) y--; r.month = y + '-' + String(i + 1).padStart(2, '0'); } });
+    const has = re => re.test(t), neg = '(?:לא|בלי|אין|ללא)';
+    const tri = (k, bad, good) => { if (bad) r[k] = true; else if (good) r[k] = false; };
+    tri('no_slip', has(new RegExp(neg + '[^.,]{0,20}תלוש')), has(/(?:קיבלתי|יש לי|יש|עם|נתנו לי|שלחו לי)\s+(?:את ה)?תלוש/));
+    const trialOk = has(/(?:לא היי?תה|לא היה|בלי|אין)\s+(?:לי\s+)?(?:משמרת\s+|תקופת\s+)?(?:ניסיון|הכשרה|התלמדות)/) || has(/(?<!לא\s)שילמו\s+(?:לי\s+)?על\s+(?:ה|משמרת ה|משמרת )?(?:ניסיון|הכשרה)/);
+    if (trialOk) r.trial_unpaid = false; else if (has(/ניסיון|התלמדות|הכשרה/) && has(/לא שילמו|בלי תשלום|ללא תשלום|בחינם|לא קיבלתי (?:כסף|תשלום|שכר)/)) r.trial_unpaid = true;
+    tri('no_travel', has(new RegExp(neg + '[^.,]{0,25}נסיעות')), has(/(?<!לא\s)(?:קיבלתי|שילמו לי|מקבל|מקבלת)\s+(?:החזר\s+)?נסיעות|ברגל|באופניים|הסיעו אותי|בהסעה|ההורים (?:מסיעים|הסיעו)|לא (?:נוסע|נוסעת|נסעתי) ב(?:אוטובוס|תחבורה)/));
+    const fineOk = has(/לא הורידו(?!\s+(?:לי\s+)?(?:ביטוח|מס))|בלי קנס|בלי קנסות|אין קנס|לא קנסו|לא היה קנס|לא היו קנסות|לא קיבלתי קנס/);
+    if (fineOk) r.fined = false; else if (has(/קנס|קנסו/) || has(/(?:הורידו|ניכו) לי[^.]{0,24}(?:על|בגלל)\s+[^.]{0,14}(?:שבירה|נשבר|שברתי|איחור|איחרתי|חוסר|טעות)/)) r.fined = true;
+    tri('paid_late', has(/באיחור|(?:שכר|משכורת|כסף|תשלום)[^.]{0,25}(?:איחר|מאוחר|(?:אחרי ה|הגיע ב|נכנס ב|שולם ב|רק ב)-?\s?(?:1\d|2\d|3[01])(?!\d))/), has(/בזמן|(?:עד ה|לפני ה)-?\s?(?:9|10)(?!\d)|(?:הגיע|נכנס|שולם)\s+ב-?\s?[1-9](?!\d)/));
+    tri('ni_deducted', has(/(?<!לא\s)(?:הורידו|ניכו|ירד)[^.]{0,25}ביטוח לאומי/), has(/(?:לא הורידו|לא ניכו|בלי|אין)[^.,]{0,20}ביטוח לאומי/));
+    const longOk = has(/לא (?:עבדתי\s+)?(?:יותר מ|מעל)-?\s?(?:8|40)|(?:עד|פחות מ)-?\s?8 שעות|בלי שעות נוספות/);
+    if (longOk) r.long_hours = false; else if (has(/שעות נוספות|יותר מ-?\s?8 שעות|(?:9|1[0-4]) שעות ביום|(?:מעל|יותר מ-?)\s?40 שעות/)) r.long_hours = true;
+    const nightOk = has(/לא (?:עבדתי\s+)?(?:בלילה|בלילות|אחרי (?:20|22))|בלי (?:עבודת )?לילה|רק ביום|רק בבוקר/);
+    if (nightOk) r.night_work = false; else if (has(/בלילה|עד חצות|אחרי חצות|אחרי (?:22|23|24)|עד (?:23|24|00|01|02)(?::\d\d)?/)) r.night_work = true;
+    tri('no_break', has(new RegExp(neg + '[^.,]{0,20}הפסק')), has(/(?:קיבלתי|היי?תה|היו|עם|יש)\s+(?:לי\s+)?הפסק|לא היו משמרות (?:ארוכות|של 6)/));
+    const restOk = has(/לא (?:עבדתי\s+)?(?:בשבת|בשבתות|ביום המנוחה)|בלי שבת/);
+    if (restOk) r.rest_day = false; else if (has(/בשבת|בשבתות|ביום המנוחה/)) r.rest_day = true;
+    tri('no_notice', has(new RegExp(neg + '[^.,]{0,25}(?:הודעה בכתב|הודעה לעובד|חוזה|תנאי העבודה)')), has(/(?:קיבלתי|יש לי|חתמתי על|נתנו לי)\s+(?:הודעה|חוזה|מסמך)/));
+    m = t.match(/(?:הורידו|ניכו|קנסו|קנס של|קנס על סך)[^.\d]{0,18}(\d[\d,]*)\s*(?:₪|ש"ח|שקלים|שקל|שח)?[^.\d]{0,12}(?:קנס)?/); const m2 = t.match(/(\d[\d,]*)\s*(?:₪|ש"ח|שקלים|שקל|שח)\s*(?:של\s*)?קנס/) || t.match(/קנס[^.\d]{0,12}(\d[\d,]*)\s*(?:₪|ש"ח|שקלים|שקל|שח)/);
+    if (r.fined) { if (m2) r.fine_amount = numOf(m2[1]); else if (m && !/ביטוח/.test(m[0])) r.fine_amount = numOf(m[1]); }
+    m = t.match(/(\d{1,2})\s*(?:ימים|ימי עבודה|משמרות)/); if (m) r.travel_days = +m[1];
+    m = t.match(/(\d+(?:\.\d+)?)\s*(?:₪|ש"ח|שקלים|שקל|שח)?\s*(?:ליום|לנסיעה הלוך|הלוך ושוב)/); if (m) r.travel_cost = parseFloat(m[1]);
+    m = t.match(/(?:ב|אצל)(אולמי|אולם|מסעדת|קפה|פיצה|חנות|סופר)\s+([^\s,.]{2,14})/); if (m) r.employer = m[1] + ' ' + m[2];
+    if (miss && miss.length) {
+      const bare = text.trim().replace(',', '.'), key = { age: 'age', hours: 'hours', paid: 'paid', tdays: 'travel_days', tcost: 'travel_cost', fineAmt: 'fine_amount' }[miss[0].id];
+      if (key && /^\d+(?:\.\d+)?$/.test(bare)) r[key] = parseFloat(bare);
+    }
+    return r;
+  }
+  const FACTMAP = { no_slip: ['slip', 'בלי תלוש שכר', 'יש תלוש שכר'], trial_unpaid: ['trial', 'ניסיון בלי תשלום', 'ניסיון תקין'], no_notice: ['notice', 'בלי הודעה בכתב', 'יש הודעה בכתב'], paid_late: ['late', 'שכר באיחור', 'שכר בזמן'], fined: ['fine', 'קנס', 'בלי קנס'], ni_deducted: ['ni', 'ניכוי ביטוח לאומי', 'בלי ניכוי ביטוח לאומי'], no_travel: ['travel', 'בלי החזר נסיעות', 'נסיעות תקין'], long_hours: ['hours', 'יותר מדי שעות', 'שעות תקינות'], night_work: ['night', 'עבודת לילה', 'בלי עבודת לילה'], no_break: ['brk', 'בלי הפסקה', 'יש הפסקות'], rest_day: ['rest', 'עבודה ביום המנוחה', 'בלי עבודה ביום המנוחה'] };
+  /* מוסיף לתיק את מה שהובן, בלי למחוק מה שכבר ידוע. */
+  function absorb(d, hadPhoto) {
+    const n = k => (typeof d[k] === 'number' && isFinite(d[k]) && d[k] >= 0) ? d[k] : null;
+    const v = read(), got = [], marked = [], cleared = [];
+    if (n('age') >= 10 && n('age') < 100) { const a = n('age'); v.band = a < 16 ? 'u16' : a < 17 ? '16' : a < 18 ? '17' : '18'; known.age = 1; got.push('גיל ' + a); }
+    if (typeof d.month === 'string' && [...$('month').options].some(o => o.value === d.month)) { v.month = d.month; known.month = 1; got.push(ML.monthName(d.month)); }
+    if (n('hours') > 0) { v.hours = n('hours'); known.hours = 1; got.push(n('hours') + ' שעות'); }
+    if (n('paid') != null) { v.paid = n('paid'); known.paid = 1; got.push('שכר של ' + ML.fmt(n('paid')) + ' ₪'); }
+    Object.keys(FACTMAP).forEach(k => {
+      const f = FACTMAP[k][0];
+      if (d[k] === true && !(k === 'no_slip' && hadPhoto)) { v.facts[f] = true; known['f_' + f] = 1; marked.push(FACTMAP[k][1]); }
+      else if (d[k] === false) { v.facts[f] = false; known['f_' + f] = 1; cleared.push(FACTMAP[k][2]); }
+    });
+    if (hadPhoto) known.f_slip = 1;
+    if (n('fine_amount') > 0) v.fineAmt = n('fine_amount');
+    if (n('ni_amount') > 0) v.niAmt = n('ni_amount');
+    if (n('travel_days') > 0) { v.travelDays = Math.round(n('travel_days')); got.push(v.travelDays + ' ימי עבודה'); }
+    if (n('travel_cost') > 0) { v.travelCost = n('travel_cost'); got.push('נסיעה של ' + ML.fmt(n('travel_cost')) + ' ₪ ליום'); }
+    if (d.birthday_in_month === true) v.bday = true;
+    if (typeof d.employer === 'string' && d.employer) v.employer = d.employer.slice(0, 40);
+    if (n('income_tax') > 0) scan = { income_tax: n('income_tax') };
+    fill(v); $('scanNote').hidden = true;
+    return { got, marked, cleared };
+  }
+  async function aiParse(text, file, miss) {
+    if (!sample) return null;
+    try {
+      const body = { text: text || '', questions: miss && miss.length ? miss.map(q => q.short()) : [] };
+      if (file) { try { body.image = await shrinkImage(file); } catch (e) {} }
+      if (!body.text && !body.image) return null;
+      const d = await aiJSON('/api/parse', body);
+      return d && typeof d === 'object' ? d : null;
+    } catch (e) { return null; }
+  }
+  /* שיחה אחת: המשתמש מסביר מקרה או שואל שאלה, והיועץ עונה באותו מקום. */
+  const isQuestion = t => /[?？]\s*$/.test(t) || /^(האם|מותר|אסור|אפשר|מה|מתי|איך|למה|כמה|מי|לאן|עד מתי|עד איזו)\s/.test(t);
+  const looksLikeCase = t => /\d/.test(t) || /תלוש|קנס|ניסיון|נסיעות|בלילה|הפסק|בשבת|ביטוח לאומי|באיחור|עבדתי|קיבלתי|שילמו|הורידו/.test(t);
+  async function handle(text, file) {
+    const q = !!text && isQuestion(text), c = !!file || !q || looksLikeCase(text), danger = !!text && SAFE_RE.test(text);
+    bubble('user', text || 'צילום של תלוש שכר'); answersBox.textContent = '';
+    if (danger) { bubble('bot', SAFE_TXT); advHist.push({ role: 'user', content: text }, { role: 'assistant', content: SAFE_TXT }); }
+    else if (q) await answer(text, c);
+    if (!c) { renderReply(); return; }
+    const first = !caseStarted, miss = first ? null : must(); let d = null;
+    if (sample) { busy = true; islBusy(file ? 'קורא את התלוש' : first ? 'קורא את המקרה' : 'קורא את התשובה'); d = await aiParse(text, file, miss); busy = false; }
+    const usedAI = !!d; if (!d) d = text ? parseLocal(text, miss) : {};
+    if (file && !usedAI) bubble('bot', 'את התמונה לא הצלחתי לקרוא כאן, אז אני נשען רק על מה שנכתב.');
+    const r = absorb(d, !!file && usedAI);
+    if (r.got.length + r.marked.length + r.cleared.length || !q) memo(r); else { if (cur === 'talk') islandFor('talk'); renderReply(); }
+  }
+  async function understand() {
+    if (busy) return;
+    clearInterval(typeTimer);
+    if (dict && dict.active()) { try { await dict.stop(); } catch (e) {} }
+    const text = $('prompt').value.trim(), file = pendingFile;
+    if (!text && !file) { composerHint('כתבו כמה מילים על מה שקרה, שאלו שאלה, או צלמו את התלוש.', true); shake($('composer')); $('prompt').focus(); return; }
+    const wasExample = isExample; reset(true); isExample = wasExample; $('exBadge').hidden = !isExample;
+    known = {}; tlog = []; chipMode = false; formMode = false; caseStarted = false; advHist.length = 0; talkFrom = 'home';
+    thread.textContent = ''; answersBox.textContent = '';
+    go('talk', 1, false, () => handle(text, file));
+  }
+  $('sendBtn').addEventListener('click', understand);
+  const EX_TEXT = 'אני בת 16, עבדתי בנובמבר 42 שעות כמלצרית באולמי הגן וקיבלתי 1,000 שקל. לא קיבלתי תלוש, לא שילמו לי על משמרת הניסיון, ולא קיבלתי החזר נסיעות. עבדתי עד אחת בלילה ובלי הפסקה.';
+  $('goExample').addEventListener('click', () => {
+    isExample = true; setAttach(null); const p = $('prompt'); clearInterval(typeTimer);
+    composerHint('זו דוגמה מומצאת. לוחצים "לשלוח" כדי לראות את הניתוח.');
+    if (reduced) { p.value = EX_TEXT; return; }
+    let i = 0; p.value = ''; typeTimer = setInterval(() => { i += 3; p.value = EX_TEXT.slice(0, i); if (i >= EX_TEXT.length) { clearInterval(typeTimer); pop($('sendBtn'), 'scale(1.06)'); } }, 16);
+  });
+
+  /* ---------- ניתוח המקרה: תשובה בכתב עם מה שעולה לפי החוק ומה שחסר. אפשר לענות בכתב, בקול או בלחיצות ---------- */
+  const thread = $('thread'), answersBox = $('answers');
+  let baseline = null, chipMode = false, chipMark = null;
+  const band = () => (document.querySelector('input[name=band]:checked') || {}).value || '16';
+  const NOYES = [['ok', 'לא'], ['bad', 'כן']], YESNO = [['ok', 'כן'], ['bad', 'לא']];
+  const monthOpts = () => [...$('month').options].slice(0, 4).map(o => [o.value, o.textContent]);
+  const nightHour = () => band() === 'u16' ? '20:00' : '22:00';
+  const QS = [
+    { id: 'age', short: () => 'בן או בת כמה היית באותו חודש', ask: () => 'בן או בת כמה היית באותו חודש?', opts: () => [['u16', 'עד 16'], ['16', '16'], ['17', '17'], ['18', '18 ומעלה']], need: () => !known.age, apply: v => { $('band_' + v).checked = true; } },
+    { id: 'month', short: () => 'על איזה חודש מדובר', ask: () => 'על איזה חודש מדובר?', opts: monthOpts, need: () => !known.month, apply: v => { $('month').value = v; } },
+    { id: 'hours', short: () => 'כמה שעות עבדת באותו חודש, כולל ניסיון והכשרה', ask: () => 'כמה שעות עבדת באותו חודש? כולל משמרות ניסיון והכשרה.', num: 'שעות', min: .25, need: () => !known.hours, apply: v => { $('hours').value = v; } },
+    { id: 'paid', short: () => 'כמה כסף קיבלת על העבודה עצמה, בלי נסיעות וטיפים', ask: () => 'כמה כסף קיבלת על העבודה עצמה? בלי נסיעות ובלי טיפים. אם לא שילמו בכלל, 0.', num: '₪', min: 0, need: () => !known.paid, apply: v => { $('paid').value = v; } },
+    { id: 'slip', short: () => 'האם קיבלת תלוש שכר', ask: () => 'קיבלת תלוש שכר על החודש הזה?', opts: () => YESNO, fact: 'slip' },
+    { id: 'trial', short: () => 'האם הייתה משמרת ניסיון או הכשרה, ואם שילמו עליה', ask: () => 'הייתה לך משמרת ניסיון או הכשרה?', opts: () => [['ok', 'לא הייתה'], ['ok', 'הייתה, ושילמו עליה'], ['bad', 'הייתה, ולא שילמו']], fact: 'trial' },
+    { id: 'travel', short: () => 'איך הגעת לעבודה, ואם קיבלת החזר נסיעות', ask: () => 'הגעת לעבודה בתחבורה ציבורית?', opts: () => [['ok', 'לא'], ['ok', 'כן, וקיבלתי החזר'], ['bad', 'כן, בלי החזר']], fact: 'travel' },
+    { id: 'tdays', short: () => 'בכמה ימים עבדת באותו חודש, בשביל החזר הנסיעות', ask: () => 'בכמה ימים עבדת באותו חודש? זה בשביל לחשב את החזר הנסיעות.', num: 'ימים', min: 1, skip: true, need: () => $('f_travel').checked && !$('travelDays').value, apply: v => { $('travelDays').value = Math.round(v); } },
+    { id: 'tcost', short: () => 'כמה עולה הנסיעה הלוך ושוב ליום', ask: () => 'כמה עולה הנסיעה הלוך ושוב ליום?', num: '₪', min: .1, skip: true, need: () => $('f_travel').checked && !!$('travelDays').value && !$('travelCost').value, apply: v => { $('travelCost').value = v; } },
+    { id: 'fine', short: () => 'האם הורידו לך כסף מהשכר כקנס', ask: () => 'הורידו לך כסף מהשכר כקנס? למשל על שבירה, על חוסר בקופה או על איחור.', opts: () => NOYES, fact: 'fine' },
+    { id: 'fineAmt', short: () => 'כמה כסף הורידו כקנס', ask: () => 'כמה הורידו?', num: '₪', min: .1, skip: true, need: () => $('f_fine').checked && !$('fineAmt').value, apply: v => { $('fineAmt').value = v; } },
+    { id: 'late', short: () => 'באיזה תאריך השכר הגיע', ask: () => 'מתי השכר הגיע?', opts: () => [['ok', 'עד ה-9 בחודש'], ['bad', 'אחרי ה-9 בחודש']], fact: 'late' },
+    { id: 'ni', youth: true, short: () => 'האם הורידו לך ביטוח לאומי מהשכר', ask: () => 'הורידו לך ביטוח לאומי מהשכר?', opts: () => NOYES, fact: 'ni' },
+    { id: 'hours8', youth: true, short: () => 'האם עבדת יותר מ-8 שעות ביום או 40 בשבוע', ask: () => 'קרה שעבדת יותר מ-8 שעות ביום, או יותר מ-40 שעות בשבוע?', opts: () => NOYES, fact: 'hours' },
+    { id: 'night', youth: true, short: () => 'האם עבדת אחרי ' + nightHour(), ask: () => 'קרה שעבדת אחרי ' + nightHour() + '?', opts: () => NOYES, fact: 'night' },
+    { id: 'brk', youth: true, short: () => 'האם קיבלת הפסקה במשמרות של 6 שעות ומעלה', ask: () => 'במשמרות של 6 שעות ומעלה, קיבלת הפסקה של 45 דקות?', opts: () => [['ok', 'כן'], ['bad', 'לא'], ['ok', 'לא היו משמרות כאלה']], fact: 'brk' },
+    { id: 'rest', youth: true, short: () => 'האם עבדת ביום המנוחה השבועי, למשל בשבת', ask: () => 'קרה שעבדת ביום המנוחה השבועי שלך, למשל בשבת?', opts: () => NOYES, fact: 'rest' },
+    { id: 'notice', youth: true, short: () => 'האם קיבלת בתחילת העבודה הודעה בכתב על התנאים', ask: () => 'קיבלת בתחילת העבודה הודעה בכתב על התנאים: שכר, שעות ותפקיד?', opts: () => YESNO, fact: 'notice' }
+  ];
+  const qDone = id => tlog.some(x => x.id === id);
+  const qNeeded = q => !qDone(q.id) && !(q.youth && band() === '18') && (q.need ? q.need() : !known['f_' + q.fact]);
+  const nextQ = () => QS.find(qNeeded);
+  const missing = () => QS.filter(qNeeded);
+  const canCheck = () => parseFloat($('hours').value) > 0 && $('paid').value.trim() !== '';
+  const settle = node => requestAnimationFrame(() => { try { node.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' }); } catch (e) {} });
+  function bubble(role, text, quiet) { const m = el('div', 'msg ' + role); m.appendChild(el('p', null, text)); thread.appendChild(m); if (G && !quiet) G.from(m, { opacity: 0, y: 12, duration: .35, ease: 'power3.out', clearProps: 'opacity,transform' }); return m; }
+  function markDial() {
+    talkDial.reset();
+    IDS.forEach((id, i) => { const covered = id === 'wage' ? canCheck() : (known['f_' + id] || tlog.some(x => x.fact === id && x.v !== 'skip')); if (covered) talkDial.set(i, 'on'); });
+  }
+  /* שואלים רק את מה שחייבים: מה שצריך כדי לחשב או לקבוע את מה שכבר עלה במקרה */
+  const YOUTH_FACTS = ['ni', 'hours', 'night', 'brk', 'rest', 'notice'];
+  function must() {
+    const fl = FACTS.filter(k => $('f_' + k).checked), wage = !!(known.hours || known.paid), nothing = !wage && !fl.length;
+    const need = { age: !known.age && (wage || nothing || fl.some(k => YOUTH_FACTS.includes(k))), hours: !known.hours && (wage || nothing), paid: !known.paid && (wage || nothing) };
+    return QS.filter(q => need[q.id] && !qDone(q.id));
+  }
+  function talkLabel() {
+    if (chipMode) { const left = missing().length; return left ? 'שאלה ' + (tlog.length + 1) + ' מתוך ' + (tlog.length + left) : 'סיימנו לשאול'; }
+    if (!caseStarted) return 'היועץ';
+    const left = must().length;
+    return left === 0 ? (prelim().length ? 'אפשר להכין הודעה' : 'אין הפרה עד עכשיו') : left === 1 ? 'חסר פרט אחד' : 'חסרים ' + left + ' פרטים';
+  }
+  /* מה שכבר עולה מהמקרה: רק ממצאים שנשענים על דברים שנאמרו */
+  const prelim = () => judge(read()).findings.filter(f => f.status !== 'ok');
+  /* חוקי הלילה, השעות וההפסקות תלויים בגיל, אז בלי גיל לא מכינים עליהם הודעה */
+  const ageBlocks = () => !known.age && !tlog.some(x => x.id === 'age') && FACTS.some(k => YOUTH_FACTS.includes(k) && $('f_' + k).checked);
+  const talkReady = () => !ageBlocks() && (prelim().length > 0 || !unaskedIds().includes('wage'));
+  function memo(r) {
+    const first = !caseStarted, m = el('div', 'msg bot memo'), got = r.got.concat(r.marked, r.cleared);
+    if (got.length) caseStarted = true;
+    const miss = must(), fs = prelim();
+    if (first) m.appendChild(el('p', null, got.length ? 'קראתי את המקרה. הפרטים שהבנתי: ' + got.join(', ') + '.' : 'קראתי, אבל לא מצאתי פרטים שאפשר לבדוק לפיהם.'));
+    else m.appendChild(el('p', null, got.length ? 'תודה. הוספתי לתיק: ' + got.join(', ') + '.' : 'מההודעה הזו לא הצלחתי להבין פרטים חדשים. אפשר לנסח אחרת.'));
+    if (fs.length) {
+      m.appendChild(el('p', 'memo-k', first ? 'מה שעולה מזה לפי החוק' : 'הניתוח המעודכן'));
+      const ul = el('ul', 'memo-find');
+      fs.forEach(f => {
+        const li = el('li'), b = el('button', 'memo-row tap'); b.type = 'button';
+        b.appendChild(el('span', 'pill ' + f.status, f.status === 'breach' ? 'הפרה' : 'לבדיקה')); b.appendChild(el('span', 'memo-t', f.title));
+        if (f.amount) b.appendChild(el('span', 'memo-n', shekel(f.amount)));
+        b.addEventListener('click', () => openSheet(f, b)); li.appendChild(b); ul.appendChild(li);
+      });
+      m.appendChild(ul);
+      if (!known.month && !unaskedIds().includes('wage')) m.appendChild(el('p', 'memo-foot', 'הנחתי שמדובר ב' + ML.monthName($('month').value) + '. אם זה חודש אחר, כתבו לי.'));
+    }
+    if (miss.length) {
+      m.appendChild(el('p', 'memo-k', miss.length === 1 ? 'חסר לי רק דבר אחד' : 'חסר לי רק זה'));
+      const ol = el('ol', 'memo-miss'); miss.forEach(q => ol.appendChild(el('li', null, q.short()))); m.appendChild(ol);
+      if (ageBlocks()) m.appendChild(el('p', 'memo-foot', 'את הגיל אני חייב לפני שמכינים הודעה, כי החוק על שעות לילה, שעות עבודה והפסקות תלוי בו.'));
+      else if (fs.length) m.appendChild(el('p', 'memo-foot', 'אפשר לענות כאן, או לעבור כבר עכשיו להודעה למעסיק עם מה שיש.'));
+    } else if (fs.length) m.appendChild(el('p', 'memo-foot', 'יש לי את מה שצריך. הכפתור למטה מכין הודעה למעסיק עם החוקים שהופרו. אפשר גם להוסיף פרטים או לשאול שאלה.'));
+    else if (got.length) m.appendChild(el('p', 'memo-foot', 'ממה שסיפרת עד עכשיו לא עולה הפרה. אפשר לספר עוד, או לשאול שאלה.'));
+    thread.appendChild(m);
+    if (G) G.from(m, { opacity: 0, y: 16, duration: .45, ease: 'power3.out', clearProps: 'opacity,transform' });
+    markDial(); if (cur === 'talk') { islandFor('talk'); setBar(); }
+    renderReply(); settle(m);
+  }
+  function renderReply() {
+    chipMode = false; answersBox.textContent = '';
+    const f = el('form', 'reply'), ta = el('textarea'), row = el('div', 'reply-bar'), send = el('button', 'btn primary', 'לשלוח'), hint = el('p', 'hint');
+    ta.id = 'replyText'; ta.rows = 3; ta.placeholder = caseStarted ? 'לענות, להוסיף פרטים או לשאול שאלה' : 'לספר מה קרה בעבודה, או לשאול שאלה'; ta.setAttribute('aria-label', 'ההודעה שלך');
+    send.type = 'submit'; hint.hidden = true;
+    if (dict && !MOBILE) { const mic = el('button', 'btn mic tap'); mic.type = 'button'; mic.setAttribute('aria-label', 'להקליט'); mic.setAttribute('aria-pressed', 'false'); mic.appendChild(icon('mic')); mic.addEventListener('click', () => micClick(mic, ta, t => { hint.textContent = t; hint.hidden = !t; })); row.appendChild(mic); }
+    row.appendChild(send); f.appendChild(ta); f.appendChild(row); f.appendChild(hint);
+    f.addEventListener('submit', e => { e.preventDefault(); reply(ta); });
+    answersBox.appendChild(f);
+    if (caseStarted && missing().length) { const alt = el('div', 'alt reply-alt'), chips = el('button', 'linkish', 'לעבור גם על שאר הזכויות, בלחיצות'); chips.type = 'button'; chips.id = 'goChips'; chips.addEventListener('click', startChips); alt.appendChild(chips); answersBox.appendChild(alt); }
+    if (G) G.from(answersBox.children, { opacity: 0, duration: .32, stagger: .05, delay: .2, ease: 'power2.out', clearProps: 'opacity' });
+    if (cur === 'talk') setBar();
+  }
+  async function reply(ta) {
+    if (busy) return;
+    if (dict && dict.active()) { try { await dict.stop(); } catch (e) {} }
+    const text = ta.value.trim(); if (!text) { shake(ta); ta.focus(); return; }
+    await handle(text, null);
+  }
+  /* אותן שאלות, אחת אחת, עם תשובות בלחיצה */
+  function applyAnswer(q, v) { if (v === 'skip') return; if (q.fact) $('f_' + q.fact).checked = v === 'bad'; else q.apply(v); }
+  const CHIPS_OPEN = 'בסדר, אשאל שאלה אחרי שאלה.';
+  function startChips() { chipMode = true; caseStarted = true; chipMark = thread.lastElementChild; baseline = read(); tlog = []; bubble('bot', CHIPS_OPEN); askNext(); }
+  function askNext(quiet) {
+    markDial(); if (cur === 'talk') { islandFor('talk'); setBar(); }
+    const q = nextQ(); answersBox.textContent = '';
+    if (!q) { bubble('bot', 'תודה, יש לי את כל מה שצריך. אני עובר עכשיו על 12 הזכויות.', quiet); setTimeout(runCheck, reduced ? 0 : 750); return; }
+    const text = q.ask(); bubble('bot', text, quiet);
+    const done = (v, label) => { bubble('user', label); tlog.push({ id: q.id, fact: q.fact || '', v, label, ask: text }); applyAnswer(q, v); askNext(); };
+    if (q.num) {
+      const rowEl = el('form', 'numrow'), inp = el('input'), ok = el('button', 'btn primary', 'אישור');
+      inp.type = 'number'; inp.inputMode = 'decimal'; inp.min = '0'; inp.step = 'any'; inp.placeholder = q.num; inp.id = 'talkNum'; inp.setAttribute('aria-label', text); ok.type = 'submit';
+      rowEl.appendChild(inp); rowEl.appendChild(ok);
+      rowEl.addEventListener('submit', e => { e.preventDefault(); const v = parseFloat(inp.value); if (!(v >= q.min)) { shake(inp); inp.focus(); return; } done(v, (Number.isInteger(v) ? String(v) : ML.fmt(v)) + ' ' + q.num); });
+      answersBox.appendChild(rowEl);
+      if (!quiet) setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 380);
+    } else q.opts().forEach(([v, label]) => { const b = el('button', 'opt', label); b.type = 'button'; b.addEventListener('click', () => done(v, label)); answersBox.appendChild(b); });
+    if (q.skip || q.fact) { const s = el('button', 'opt skip', 'לדלג'); s.type = 'button'; s.addEventListener('click', () => done('skip', 'לדלג')); answersBox.appendChild(s); }
+    if (canCheck()) { const r = el('button', 'linkish rest', 'מספיק לי, לבדוק עכשיו'); r.type = 'button'; r.addEventListener('click', () => { answersBox.textContent = ''; runCheck(); }); answersBox.appendChild(r); }
+    if (G && !quiet) G.from(answersBox.children, { opacity: 0, duration: .32, stagger: .04, delay: .14, ease: 'power2.out', clearProps: 'opacity' });
+    requestAnimationFrame(() => { try { answersBox.scrollIntoView({ block: 'end', behavior: reduced ? 'auto' : 'smooth' }); } catch (e) {} });
+  }
+  function talkBack() {
+    if (!chipMode) { if (talkFrom === 'verdict' && last) go('verdict', 1, false, () => reveal()); else go('home', -1); return; }
+    while (thread.lastElementChild && thread.lastElementChild !== chipMark) thread.lastElementChild.remove();
+    const keep = tlog.slice(0, -1), wasEmpty = !tlog.length; fill(baseline); tlog = [];
+    if (wasEmpty) { chipMode = false; markDial(); renderReply(); islandFor('talk'); return; }
+    bubble('bot', CHIPS_OPEN, true);
+    keep.forEach(x => { const q = QS.find(k => k.id === x.id); bubble('bot', x.ask, true); bubble('user', x.label, true); tlog.push(x); if (q) applyAnswer(q, x.v); });
+    askNext(true);
+  }
+  /* ---------- קול: רק היכן שהפלטפורמה מציעה הכתבה, ולא בטלפון ---------- */
+  let dict = null, dictTa = null, dictBtn = null, dictBase = '', dictFinal = '';
+  const dictShow = partial => {
+    if (!dictTa) return;
+    let s = ((dictBase && dictFinal && !/^\s/.test(dictFinal) ? dictBase + ' ' : dictBase) + dictFinal).replace(/^\s+/, '');
+    if (partial) s += (s && !/\s$/.test(s) ? ' ' : '') + partial.replace(/^\s+/, '');
+    dictTa.value = s;
+  };
+  const MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 820);
+  function micClick(btn, ta, hint) {
+    if (!dict) return;
+    if (dict.active()) { dict.stop().catch(() => {}); return; }
+    dictTa = ta; dictBtn = btn; dictBase = ta.value.replace(/\s+$/, ''); dictFinal = ''; hint('');
+    dict.start({ language: 'he' }).catch(e => {
+      const c = e && e.code; if (c === 'stopped' || c === 'dismissed') return;
+      hint(c === 'not_granted' ? 'אין הרשאה למיקרופון. אפשר לכתוב.' : c === 'unavailable' ? 'הקלטה בעברית לא זמינה בתצוגה הזו. אפשר לכתוב.' : 'ההקלטה לא הצליחה. אפשר לנסות שוב, או לכתוב.');
+    });
+  }
+  $('micBtn').addEventListener('click', () => micClick($('micBtn'), $('prompt'), t => { if (t) composerHint(t); }));
+  (async () => {
+    try {
+      const d = window.claude && window.claude.use ? await window.claude.use('dictation') : null; if (!d) return;
+      d.onPartial(({ text }) => dictShow(text || ''));
+      d.onFinal(({ text }) => { dictFinal += text || ''; dictShow(''); });
+      d.onState(({ state }) => { document.querySelectorAll('.mic').forEach(b => { const me = state !== 'idle' && b === dictBtn; b.classList.toggle('rec', me); b.setAttribute('aria-pressed', me ? 'true' : 'false'); b.setAttribute('aria-label', me ? 'לעצור הקלטה' : 'להקליט'); }); });
+      dict = d;
+      if (!MOBILE) { $('micBtn').hidden = false; $('scanHint').textContent = 'אפשר לכתוב, להקליט או לצלם תלוש. לפני שמצלמים תלוש כדאי לכסות מספר זהות ומספר חשבון בנק.'; if ($('replyText')) renderReply(); }
+    } catch (e) {}
+  })();
+
+  /* ---------- פתיחה ושחזור מצב ---------- */
+  function intro() {
+    if (!G) { heroDial.all('on'); heroDial.svg.classList.add('nohand'); return; }
+    S.home.classList.add('entering');
+    const tl = G.timeline({ defaults: { ease: 'power3.out' }, onComplete() { S.home.classList.remove('entering'); } });
+    tl.from('#island', { y: -70, duration: .7, ease: 'back.out(1.6)', clearProps: 'transform' })
+      .from('#heroDial', { scale: .4, rotate: -120, opacity: 0, duration: .9, ease: 'back.out(1.5)', clearProps: 'transform,opacity' }, '-=.45')
+      .add(() => { IDS.forEach((id, i) => setTimeout(() => heroDial.set(i, 'on'), i * 70)); G.fromTo(heroDial.hand, { rotation: 0 }, { rotation: 360, duration: 1, ease: 'power1.inOut', svgOrigin: '100 100', onComplete() { heroDial.svg.classList.add('nohand'); } }); }, '-=.5')
+      .fromTo('#heroTitle .foil', { backgroundPosition: '170% 0' }, { backgroundPosition: '50% 0', duration: 1.6, ease: 'power2.out', clearProps: 'backgroundPosition' }, '-=.2')
+      .from('#heroTitle span', { yPercent: 115, duration: .7, stagger: .09, clearProps: 'transform' }, '-=.5')
+      .from(S.home.querySelectorAll('[data-in]:not([hidden])'), { opacity: 0, y: 20, duration: .55, stagger: .07, clearProps: 'opacity,transform' }, '-=.4');
+  }
+  function start(data) {
+    cases(); if (data && typeof data.prompt === 'string') $('prompt').value = data.prompt;
+    if (data && data.inp && data.cur && S[data.cur] && data.cur !== 'home') {
+      fill(data.inp); isExample = !!data.isExample; aboutOnly = !!data.aboutOnly; $('exBadge').hidden = !isExample;
+      if (data.tone === 'formal') $('tone_formal').checked = true;
+      knownFrom(data.inp.unasked); if (['verdict', 'letter', 'next'].includes(data.cur) && !aboutOnly) { render(judge(read()), false); writeLetter(); }
+      go(data.cur, 1, true);
+    } else intro();
+  }
+  try { window.claude?.hot?.snapshot?.(() => ({ cur: cur === 'talk' ? 'home' : cur, inp: read(), isExample, tone: tone(), aboutOnly, prompt: $('prompt').value })); } catch (e) {}
+  if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+})();
+</script>
+</body>
+</html>
